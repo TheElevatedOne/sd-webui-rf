@@ -1,5 +1,26 @@
 # Stable Diffusion WebUI Forge/reForge
 
+![Static Badge](https://img.shields.io/badge/CLAUDE-VIBECODED?style=for-the-badge&logo=claude&label=VIBECODED&labelColor=%23333333&color=%23de7356)
+
+> [!NOTE]
+> This is a fork of [Panchovix/stable-diffusion-webui-reForge][upstream] (`main`, Gradio 6, ComfyUI backend). It
+> generates the same way and reads the same models, settings and extensions; the changes are in setup and startup:
+>
+> - **uv instead of pip** – `setup.sh` / `setup.bat` install Python 3.12 and the packages pinned in `uv.lock` into
+>   `.venv`, whatever Python the system has. Extension installers go through `uv pip` and cannot swap the torch build.
+> - **One PyTorch build per GPU** – NVIDIA (CUDA 13.4, or CUDA 12.6 for GPUs older than Turing), AMD (ROCm 7.2),
+>   Intel (XPU), Apple (MPS) or CPU, detected at setup.
+> - **AMD cards ROCm does not list** – `launch.sh` sets `HSA_OVERRIDE_GFX_VERSION` for RDNA2 (RX 6700/6600/6500),
+>   RDNA1 and Renoir from the kernel's KFD topology, without `rocminfo`.
+> - **Faster restarts** – the install check (a second Python that tests the GPU and runs every extension installer)
+>   is skipped while nothing it depends on changed.
+> - **Reload UI re-executes the process** (Linux, macOS) instead of reloading scripts in place, so RAM does not grow
+>   with each reload.
+> - **`--window`** – the web UI in its own window (Linux, GTK 3 + WebKit2GTK 4.1).
+> - **`SD_WEBUI_OUTPUT_DIR`** – where generated images go, without editing settings.
+
+[upstream]: https://github.com/Panchovix/stable-diffusion-webui-reForge
+
 Stable Diffusion WebUI Forge/reForge is a platform on top of [Stable Diffusion WebUI](https://github.com/AUTOMATIC1111/stable-diffusion-webui) (based on [Gradio](https://www.gradio.app/)) to make development easier, optimize resource management, speed up inference, and study experimental features.
 
 The name "Forge" is inspired from "Minecraft Forge". This project is aimed at becoming SD WebUI's Forge.
@@ -41,26 +62,76 @@ More examples (`SDXL v-pred`, `SDXL Rectified Flow`, `Krea 2`, `MiniMax H3 Image
 
 # Installing reForge
 
-### (Suggested) Clean install.
+Requirements: Git, and for the default build an NVIDIA GPU with a recent driver (CUDA 13), an AMD GPU with the
+`amdgpu` kernel driver (Linux), an Intel Arc / Core Ultra GPU, or an Apple Silicon Mac. You do not need Python:
+[uv](https://astral.sh/uv) installs Python 3.12, and setup offers to install uv when it is missing.
 
-You need Python 3.12 (recommended; 3.11 to 3.14 are supported), and Git.
+### Linux and macOS
 
-```bash
-git clone https://github.com/Panchovix/stable-diffusion-webui-reForge.git
-cd stable-diffusion-webui-reForge
-git checkout main
+```sh
+git clone https://github.com/TheElevatedOne/sd-webui-rf.git
+cd sd-webui-rf
+./launch.sh
 ```
-`git checkout main` is the stable branch, `git checkout dev` is the development branch and `git checkout main-pre-newbackend` gives the previous backend. Then run `webui-user.bat` (Windows) or `./webui.sh` (Linux; first edit `webui-user.sh` to uncomment and adjust the lines for your folders, paths and settings).
 
-main and dev run on Gradio 6.33.0, main-pre-newbackend on Gradio 3.41.2. Existing Gradio 4 installs (main or dev since 12-07-26) upgrade automatically in place on the next startup after git pull; an install that comes from main before 12-07-26 or from main-pre-newbackend needs a new venv: see [docs/advanced_install.md](docs/advanced_install.md).
+The first `./launch.sh` runs `./setup.sh`, which detects the GPU, installs PyTorch for it and the other packages into
+`.venv`, and checks that torch imports. To pick the build yourself, run setup with one of these:
 
-When you want to update:
-```bash
-cd stable-diffusion-webui-reForge
+| Option          | PyTorch           | For                                               |
+| --------------- | ----------------- | ------------------------------------------------- |
+| `--cuda`        | 2.15.0, CUDA 13.4 | NVIDIA Turing (GTX 16xx / RTX 20xx) and newer     |
+| `--cuda-legacy` | 2.14.1, CUDA 12.6 | NVIDIA Maxwell, Pascal, Volta                     |
+| `--rocm`        | 2.14.1, ROCm 7.2  | AMD on Linux                                      |
+| `--xpu`         | 2.15.0, XPU       | Intel Arc / Core Ultra (starts with `--use-ipex`) |
+| `--cpu`         | 2.15.0, CPU       | No GPU (starts with `--use-cpu all`, slow)        |
+| (macOS)         | 2.15.0            | Apple Silicon, MPS                                |
+
+```sh
+./setup.sh --rocm        # or ./launch.sh --rocm, which runs setup again when the build differs
+```
+
+### Windows
+
+```bat
+git clone https://github.com/TheElevatedOne/sd-webui-rf.git
+cd sd-webui-rf
+launch.bat
+```
+
+`setup.bat` takes `--cuda`, `--cuda-legacy`, `--xpu` and `--cpu`. `webui-user.bat` still works: it sets
+`COMMANDLINE_ARGS` and calls `launch.bat`.
+
+### Starting and options
+
+`./launch.sh` (or `launch.bat`) takes every webui option, for example `./launch.sh --listen --api` or
+`./launch.sh --window`. Options you always want go in `COMMANDLINE_ARGS` in `webui-user.sh` / `webui-user.bat`,
+which the launcher reads on every start. `webui.sh` and `webui.bat` are kept for old shortcuts and call the launcher.
+
+| Variable                    | Effect                                                                    |
+| --------------------------- | ------------------------------------------------------------------------- |
+| `COMMANDLINE_ARGS`          | webui options added to every start                                        |
+| `SD_WEBUI_OUTPUT_DIR`       | where generated images go (default `outputs/`)                            |
+| `SD_WEBUI_FULL_PREPARE=1`   | run the full install check on every start                                 |
+| `SD_WEBUI_INPLACE_RELOAD=1` | Reload UI reloads scripts in place instead of re-executing the process    |
+| `SD_WEBUI_NO_UV=1`          | extension installs use pip instead of uv                                  |
+| `HSA_OVERRIDE_GFX_VERSION`  | AMD GPU target for ROCm; `launch.sh` sets it for cards ROCm does not list |
+
+`--window` opens the UI in its own window with a Reload button (<kbd>F5</kbd>); closing it stops the server. It runs
+the system Python (`/usr/bin/python3`, or `WEBVIEW_PYTHON`) with PyGObject, GTK 3 and WebKit2GTK 4.1 (Arch:
+`python-gobject webkit2gtk-4.1`; Debian/Ubuntu: `python3-gi gir1.2-webkit2-4.1`).
+
+### Updating
+
+```sh
 git pull
+./launch.sh
 ```
 
-Other Python versions, the torch build the launcher installs, older GPUs, CUDA 11, xformers, DirectML and Intel Arc: see [docs/advanced_install.md](docs/advanced_install.md).
+`launch.sh` / `launch.bat` run setup again when `uv.lock` changed, with the PyTorch build you chose. Packages that
+extensions installed stay in `.venv`. The `venv/` folder an install from before this fork used is left alone; delete
+it once `.venv` works.
+
+Other torch builds, xformers, DirectML and more: see [docs/advanced_install.md](docs/advanced_install.md).
 
 Optional: with the `nvidia-vfx` package (0.2.0.0 or later, a CUDA 13 torch, an RTX GPU and the driver NVIDIA asks for) installed in the venv, RTX Video Super Resolution appears among the upscalers, also for the frames of a video. An older `nvidia-vfx` is ignored with a warning in the log. It is not verified yet.
 
@@ -305,6 +376,8 @@ The default branch of each fork already points to the Gradio 6 reForge version (
 See [docs/gradio6_extensions.md](docs/gradio6_extensions.md) for the full Gradio 6 compatibility table (working third-party extensions, ported forks, and known incompatibilities), [Gradio 6 support discussion](https://github.com/Panchovix/stable-diffusion-webui-reForge/discussions/510) to request or report extensions, and [docs/extensions_contract.md](docs/extensions_contract.md#verified-extensions) for extension hooks and native family verification details.
 
 # Branches
+
+This fork has one branch, `main`: upstream `main` plus the changes listed at the top. Upstream's branches:
 
 * main: Main branch. Since 12-07-26 it carries the new backend (ComfyUI backend), and now runs on Gradio 6.33.0, merged from dev.
 * dev: Development branch. Changes land here first and then go to main.

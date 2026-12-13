@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import inspect
 import os
+import signal
+import sys
 import time
 
 from modules import timer
@@ -98,6 +100,7 @@ def webui_worker():
 
     warning_if_invalid_install_dir()
 
+    window_opened = False
     while 1:
         ui_tempdir.cleanup_tmpdr(user_dir=shared.opts.clean_temp_dir_at_start)
         startup_timer.record("cleanup temp dir")
@@ -116,7 +119,7 @@ def webui_worker():
         gradio_auth_creds = list(initialize_util.get_gradio_auth_creds()) or None
 
         auto_launch_browser = False
-        if os.getenv('SD_WEBUI_RESTARTING') != '1':
+        if os.getenv('SD_WEBUI_RESTARTING') != '1' and not cmd_opts.window:
             if shared.opts.auto_launch_browser == "Remote" or cmd_opts.autolaunch:
                 auto_launch_browser = True
             elif shared.opts.auto_launch_browser == "Local":
@@ -196,6 +199,17 @@ def webui_worker():
         timer.startup_record = startup_timer.dump()
         print(f"Startup time: {startup_timer.summary()}.")
 
+        if cmd_opts.window and not window_opened:
+            # stays open across UI reloads; closing it stops the server like Ctrl+C
+            from modules import webview_window
+            stop = lambda: os.kill(os.getpid(), signal.SIGINT)
+            adopted = os.environ.pop("SD_WEBUI_WINDOW_PID", None)
+            if adopted:  # this process was re-executed by "Reload UI"; the window is still our child
+                window_pid = webview_window.adopt_window(int(adopted), stop)
+            else:
+                window_pid = webview_window.open_window(local_url, "Stable Diffusion WebUI reForge", "sd-webui-rf", stop).pid
+            window_opened = True
+
         try:
             while True:
                 server_command = shared.state.wait_for_server_command(timeout=5)
@@ -216,6 +230,24 @@ def webui_worker():
 
         # disable auto launch webui in browser for subsequent UI Reload
         os.environ.setdefault('SD_WEBUI_RESTARTING', '1')
+
+        if os.name != 'nt' and os.environ.get('SD_WEBUI_INPLACE_RELOAD') != '1':
+            # "Reload UI" re-executes the process instead of reloading scripts in place: the in-place reload
+            # keeps the old UI and scripts (and the models they reference) alive next to the new ones, so RAM
+            # grows with every reload. exec keeps the PID, so --window's window stays open. Windows has no real
+            # exec (it starts a new process and the console loses it), so it keeps the in-place reload.
+            # SD_WEBUI_INPLACE_RELOAD=1 restores the in-place reload.
+            print('Restarting webui process...')
+            shared.demo.close()
+            if window_opened:
+                os.environ['SD_WEBUI_WINDOW_PID'] = str(window_pid)
+            os.environ['COMMANDLINE_ARGS'] = ''  # already in sys.argv
+            argv = [sys.executable, '-u', *sys.argv]
+            if '--skip-prepare-environment' not in argv:
+                argv.append('--skip-prepare-environment')  # done by the first start
+            sys.stdout.flush()
+            sys.stderr.flush()
+            os.execv(sys.executable, argv)
 
         print('Restarting UI...')
         shared.demo.close()

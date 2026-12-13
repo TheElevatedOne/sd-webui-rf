@@ -1,3 +1,172 @@
+[project]
+name = "sd-webui-rf"
+version = "0.0.0"
+description = "General Diffusion WebUI on a ComfyUI backend and Gradio for image, video, audio, and 3D models."
+readme = "README.md"
+# One Python for every install: uv downloads 3.12 when the system has another one.
+requires-python = "==3.12.*"
+# The same pins as requirements_versions.txt, which the launcher checks on every start and
+# extension installers read as constraints: change both together.
+dependencies = [
+    "setuptools>=77.0.3,<81",
+    "GitPython==3.1.32",
+    "pillow==10.4.0",
+    "accelerate==1.16.0",
+    "av==19.0.2",
+    "blendmodes==2024.1.1",
+    "clean-fid==0.1.35",
+    "comfy-aimdo==0.6.2",
+    "comfy-kitchen==0.2.43",
+    "diskcache==5.6.3",
+    "einops==0.8.0",
+    "facexlib==0.3.0",
+    "fastapi==0.168.0",
+    "gguf==0.19.0",
+    "gradio==6.33.0",
+    "gradio_client==2.7.2",
+    "httpcore==1.0.9",
+    "inflection==0.5.1",
+    "jsonmerge==1.9.2",
+    "kornia==0.8.0",
+    "lark==1.2.2",
+    "numpy==1.26.4",
+    "omegaconf==2.2.3",
+    "open-clip-torch==2.30.0",
+    "piexif==1.1.3",
+    "protobuf==3.20.0",
+    "psutil==5.9.5",
+    "pytorch_lightning==1.9.4",
+    "resize-right==0.0.2",
+    "safetensors==0.8.0",
+    "scikit-image==0.25.1",
+    "spandrel==0.4.1",
+    "spandrel-extra-arches==0.2.0",
+    "tomesd==0.1.3",
+    "torchdiffeq==0.2.5",
+    "torchsde==0.2.6",
+    "transformers==5.27.1",
+    "httpx==0.29.0",
+    "pillow-avif-plugin==1.4.6",
+    "albumentations==1.4.3",
+    "pydantic==2.14.4",
+    "pydantic-core==2.50.5",
+    "python-multipart>=0.0.22,<1.0",
+    "starlette==1.10.0",
+    "tomlkit==0.14.0",
+    "diffusers==0.43.0",
+    "cachetools==5.5.1",
+    "colorama==0.4.6",
+    "huggingface_hub==2.7.0",
+    "timm==1.0.14",
+    "packaging",
+    "requests",
+    "wheel",
+    "ninja",
+    "anyio==4.16.0",
+    "hf-gradio==0.4.1",
+    "kernels==0.19.1",
+    "tokenizers==0.23.3",
+    # CLIP's setup.py imports pkg_resources (setuptools < 81, see build-constraint-dependencies)
+    "clip @ https://github.com/openai/CLIP/archive/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6.zip",
+    # old extensions run `python -m pip` themselves; run_pip uses uv
+    "pip",
+]
+
+# PyTorch builds, one per GPU vendor: setup.sh / setup.bat pick one with --group.
+[dependency-groups]
+# NVIDIA Turing (GTX 16xx / RTX 20xx) and newer: CUDA 13.4 (torchvision 0.29.2 from PyPI, as the cu134 index has none)
+cuda = [
+    "torch==2.15.0; sys_platform != 'darwin'",
+    "torchvision==0.29.2; sys_platform != 'darwin'",
+]
+# NVIDIA Maxwell / Pascal / Volta: CUDA 13 has no kernels for them, 2.14.1 + CUDA 12.6 is the last build
+cuda-legacy = [
+    "torch==2.14.1; sys_platform != 'darwin'",
+    "torchvision==0.29.1; sys_platform != 'darwin'",
+]
+# AMD on Linux. 2.15 for ROCm (7.14) needs the separate `rocm` runtime wheels; 2.14.1 + ROCm 7.2 bundles them
+rocm = [
+    "torch==2.14.1; sys_platform == 'linux'",
+    "torchvision==0.29.1; sys_platform == 'linux'",
+    "triton-rocm; sys_platform == 'linux'",
+]
+# Intel Arc / Core Ultra
+xpu = [
+    "torch==2.15.0; sys_platform != 'darwin'",
+    "torchvision==0.29.1; sys_platform != 'darwin'",
+    "triton-xpu; sys_platform != 'darwin'",
+]
+# Apple Silicon (MPS)
+macos = [
+    "torch==2.15.0; sys_platform == 'darwin'",
+    "torchvision==0.29.2; sys_platform == 'darwin'",
+]
+# No GPU (and CI): slow, start with --skip-torch-cuda-test --use-cpu all
+cpu = [
+    "torch==2.15.0; sys_platform != 'darwin'",
+    "torchvision==0.29.1; sys_platform != 'darwin'",
+]
+dev = [
+    "pytest~=7.3",
+    "pytest-base-url~=2.0",
+    "pytest-cov~=4.0",
+]
+
+[tool.uv]
+package = false
+default-groups = []
+conflicts = [
+    [{ group = "cuda" }, { group = "cuda-legacy" }, { group = "rocm" }, { group = "xpu" }, { group = "macos" }, { group = "cpu" }],
+]
+build-constraint-dependencies = ["setuptools<81"]
+environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", group = "cpu" },
+    { index = "pytorch-cu134", group = "cuda" },
+    { index = "pytorch-cu126", group = "cuda-legacy" },
+    { index = "pytorch-rocm", group = "rocm" },
+    { index = "pytorch-xpu", group = "xpu" },
+]
+torchvision = [
+    { index = "pytorch-cpu", group = "cpu" },
+    { index = "pytorch-cu126", group = "cuda-legacy" },
+    { index = "pytorch-rocm", group = "rocm" },
+    { index = "pytorch-xpu", group = "xpu" },
+]
+triton-rocm = { index = "pytorch-rocm", group = "rocm" }
+triton-xpu = { index = "pytorch-xpu", group = "xpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cu134"
+url = "https://download.pytorch.org/whl/cu134"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-rocm"
+url = "https://download.pytorch.org/whl/rocm7.2"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-xpu"
+url = "https://download.pytorch.org/whl/xpu"
+explicit = true
+
 [tool.ruff]
 
 target-version = "py311"

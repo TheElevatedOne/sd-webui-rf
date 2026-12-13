@@ -47,7 +47,7 @@ models_path = cmd_opts_pre.models_dir if cmd_opts_pre.models_dir else os.path.jo
 extensions_dir = os.path.join(data_path, "extensions")
 extensions_builtin_dir = os.path.join(script_path, "extensions-builtin")
 config_states_dir = os.path.join(script_path, "config_states")
-default_output_dir = os.path.join(data_path, "outputs")
+default_output_dir = os.environ.get("SD_WEBUI_OUTPUT_DIR") or os.path.join(data_path, "outputs")
 default_gradio_temp_dir = os.path.join(data_path, "tmp", "gradio")
 
 roboto_ttf_file = os.path.join(modules_path, 'Roboto-Regular.ttf')

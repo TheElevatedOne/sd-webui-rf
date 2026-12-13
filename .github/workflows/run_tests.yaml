@@ -7,8 +7,7 @@ on:
 
 env:
   CUDA_VISIBLE_DEVICES: ""
-  PIP_DISABLE_PIP_VERSION_CHECK: "1"
-  PIP_PROGRESS_BAR: "off"
+  UV_NO_PROGRESS: "1"
 
 jobs:
   test:
@@ -18,24 +17,20 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
         with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: |
-            requirements_versions.txt
-            launch.py
+          enable-cache: true
+          cache-dependency-glob: uv.lock
       - name: Set up Node 20
         uses: actions/setup-node@v4
         with:
           node-version: "20"
       - name: Install CPU dependencies
+        # Python 3.12 from .python-version, the packages from uv.lock
         run: |
-          python -m pip install --upgrade pip wheel "setuptools>=77.0.3,<81"
-          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install --no-build-isolation https://github.com/openai/CLIP/archive/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6.zip
-          python -m pip install -r requirements_versions.txt
+          uv sync --locked --no-default-groups --group cpu --group dev
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
       - name: Run ComfyUI contract checks
         run: |
           python -B tools/comfy_sync.py check

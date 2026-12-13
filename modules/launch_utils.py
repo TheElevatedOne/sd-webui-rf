@@ -49,10 +49,8 @@ INCOMPATIBLE PYTHON VERSION
 This program is tested with 3.12 Python and supports 3.11 to 3.14, but you have {major}.{minor}.{micro}.
 If you encounter an error with "RuntimeError: Couldn't install torch." message,
 or any other error regarding unsuccessful package (library) installation,
-please downgrade (or upgrade) to the latest version of 3.12 Python
-and delete current Python and "venv" folder in WebUI's directory.
-
-You can download 3.12 Python from here: https://www.python.org/downloads/
+start it with launch.sh (Linux, macOS) or launch.bat (Windows): setup installs
+Python 3.12 with uv into .venv, whatever Python the system has.
 
 Use --skip-python-version-check to suppress this warning.
 """)
@@ -136,11 +134,82 @@ def repo_dir(name):
     return os.path.join(script_path, dir_repos, name)
 
 
+# PyTorch index of each build setup.sh / setup.bat can install (pyproject.toml [[tool.uv.index]])
+TORCH_INDEXES = {
+    "cuda": "https://download.pytorch.org/whl/cu134",
+    "cuda-legacy": "https://download.pytorch.org/whl/cu126",
+    "rocm": "https://download.pytorch.org/whl/rocm7.2",
+    "xpu": "https://download.pytorch.org/whl/xpu",
+    "cpu": "https://download.pytorch.org/whl/cpu",
+}
+
+
+def uv_executable():
+    """uv, which manages the venv made by setup.sh / setup.bat; None falls back to pip (SD_WEBUI_NO_UV=1 forces that)."""
+    if os.environ.get('SD_WEBUI_NO_UV') == '1':
+        return None
+    uv = shutil.which("uv")
+    if uv is None:
+        for candidate in (os.path.expanduser("~/.local/bin/uv"), os.path.expanduser("~/.cargo/bin/uv")):
+            if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+                return candidate
+    return uv
+
+
+def installed_torch_backend():
+    """The PyTorch build setup.sh / setup.bat recorded for this venv (cuda, cuda-legacy, rocm, xpu, macos), or None."""
+    try:
+        with open(os.path.join(sys.prefix, ".reforge-setup"), encoding="utf8") as file:
+            return next((line.split("=", 1)[1].strip() for line in file if line.startswith("backend=")), None)
+    except OSError:
+        return None
+
+
+def uv_torch_constraints():
+    """A constraints file that keeps the installed torch build: an extension asking for another torch
+    must not swap the CUDA/ROCm/XPU wheel for the PyPI one."""
+    pins = []
+    for name in ("torch", "torchvision"):
+        try:
+            pins.append(f"{name}=={importlib.metadata.version(name)}")
+        except importlib.metadata.PackageNotFoundError:
+            pass
+    if not pins:
+        return None
+    path = os.path.join(script_path, "tmp", "uv_torch_constraints.txt")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf8") as file:
+        file.write("\n".join(pins) + "\n")
+    return path
+
+
+def pip_to_uv(command):
+    """Translate the pip options extensions pass that `uv pip` does not take."""
+    command = re.sub(r'(?<!\S)(-I|--ignore-installed)(?!\S)', '--reinstall', command)
+    command = re.sub(r'(?<!\S)--upgrade-strategy[ =]\S+', '', command)
+    command = re.sub(r'(?<!\S)(--prefer-binary|--user|--no-warn-script-location|--no-warn-conflicts)(?!\S)', '', command)
+    return command
+
+
 def run_pip(command, desc=None, live=default_command_live):
     if args.skip_install:
         return
 
     index_url_line = f' --index-url {index_url}' if index_url != '' else ''
+    uv = uv_executable()
+    if uv:
+        extra = ''
+        if command.lstrip().startswith("install"):
+            constraints = [uv_torch_constraints()]
+            requirements_file = os.path.join(script_path, "requirements_versions.txt")
+            if os.path.isfile(requirements_file):
+                constraints.append(requirements_file)
+            extra = ''.join(f' --constraint "{path}"' for path in constraints if path)
+            torch_index = TORCH_INDEXES.get(installed_torch_backend())
+            if torch_index:
+                # the pinned torch build lives on its PyTorch index, not on PyPI
+                extra += f' --extra-index-url {torch_index} --index-strategy unsafe-best-match'
+        return run(f'"{uv}" pip {pip_to_uv(command)} --python "{python}"{index_url_line}{extra}', desc=f"Installing {desc}", errdesc=f"Couldn't install {desc}", live=live)
     return run(f'"{python}" -m pip {command} --prefer-binary{index_url_line}', desc=f"Installing {desc}", errdesc=f"Couldn't install {desc}", live=live)
 
 
@@ -416,6 +485,93 @@ def needs_legacy_torch():
         return False
     return 0 < get_cuda_comp_cap() < 7.5
 
+ENV_STAMP = os.path.join(script_path, "tmp", "prepare_environment.stamp")
+
+
+def environment_signature():
+    """Cheap fingerprint of everything prepare_environment() installs or checks: python, the lock and pinned
+    requirement files, the venv's package set, the options and variables that change the install, and every
+    extension's revision and installer files."""
+    import hashlib
+    import site
+
+    parts = [sys.executable, sys.version]
+    parts += [f"{name}={os.environ.get(name, '')}" for name in ('TORCH_COMMAND', 'TORCH_INDEX_URL', 'XFORMERS_PACKAGE', 'REQS_FILE', 'INDEX_URL')]
+    parts += [f"{name}={getattr(args, name, None)}" for name in ('xformers', 'use_ipex', 'ngrok', 'skip_install', 'skip_torch_cuda_test', 'ui_settings_file')]
+
+    def stat(path):
+        try:
+            st = os.stat(path)
+            parts.append(f"{path}:{st.st_mtime_ns}:{st.st_size}")
+        except OSError:
+            parts.append(f"{path}:-")
+
+    def git_head(path):
+        try:
+            with open(os.path.join(path, ".git", "HEAD"), encoding="utf8") as file:
+                ref = file.read().strip()
+        except OSError:
+            return
+        parts.append(f"{path}:{ref}")
+        if ref.startswith("ref: "):
+            stat(os.path.join(path, ".git", ref[5:]))
+
+    for name in ("requirements_versions.txt", "requirements_npu.txt", "uv.lock"):
+        stat(os.path.join(script_path, name))
+    try:
+        # enabling an extension runs its installer; config.json itself changes on every settings save
+        with open(args.ui_settings_file or os.path.join(script_path, "config.json"), encoding="utf8") as file:
+            settings = json.load(file)
+        parts.append(repr((settings.get("disabled_extensions"), settings.get("disable_all_extensions"))))
+    except Exception:
+        parts.append("config:-")
+    for sp in site.getsitepackages():
+        stat(sp)  # the directory's mtime changes whenever a package is added or removed
+    git_head(script_path)
+    for base in (extensions_dir, extensions_builtin_dir):
+        if not os.path.isdir(base):
+            continue
+        for ext in sorted(os.listdir(base)):
+            path = os.path.join(base, ext)
+            if not os.path.isdir(path):
+                continue
+            parts.append(path)
+            git_head(path)
+            for name in ("install.py", "requirements.txt", "preload.py"):
+                if os.path.exists(os.path.join(path, name)):
+                    stat(os.path.join(path, name))
+    return hashlib.sha256("\n".join(parts).encode()).hexdigest()
+
+
+def environment_unchanged():
+    """True when nothing prepare_environment() depends on changed since the last start that passed it.
+    SD_WEBUI_FULL_PREPARE=1 always runs it."""
+    if os.environ.get('SD_WEBUI_FULL_PREPARE') == '1':
+        return False
+    if any(getattr(args, a, False) for a in ("reinstall_torch", "reinstall_xformers", "update_all_extensions", "update_check", "exit", "dump_sysinfo")):
+        return False
+    try:
+        with open(ENV_STAMP, encoding="utf8") as file:
+            return file.read().strip() == environment_signature()
+    except OSError:
+        return False
+
+
+def save_environment_signature():
+    os.makedirs(os.path.dirname(ENV_STAMP), exist_ok=True)
+    with open(ENV_STAMP, "w", encoding="utf8") as file:
+        file.write(environment_signature())
+
+
+def clear_restart_marker():
+    try:
+        # the existence of this file is a signal to webui.sh/bat that webui needs to be restarted when it stops execution
+        os.remove(os.path.join(script_path, "tmp", "restart"))
+        os.environ.setdefault('SD_WEBUI_RESTARTING', '1')
+    except OSError:
+        pass
+
+
 def prepare_environment():
     torch_index_url = os.environ.get('TORCH_INDEX_URL', "https://download.pytorch.org/whl/cu134")
     torch_command = os.environ.get('TORCH_COMMAND', f"pip install torch==2.15.0 torchvision==0.29.2 --extra-index-url {torch_index_url}")
@@ -429,12 +585,7 @@ def prepare_environment():
     clip_package = os.environ.get('CLIP_PACKAGE', "https://github.com/openai/CLIP/archive/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6.zip")
     openclip_package = os.environ.get('OPENCLIP_PACKAGE', "open-clip-torch==2.30.0")
 
-    try:
-        # the existence of this file is a signal to webui.sh/bat that webui needs to be restarted when it stops execution
-        os.remove(os.path.join(script_path, "tmp", "restart"))
-        os.environ.setdefault('SD_WEBUI_RESTARTING', '1')
-    except OSError:
-        pass
+    clear_restart_marker()
 
     if not args.skip_python_version_check:
         check_python_version()
@@ -453,7 +604,12 @@ def prepare_environment():
         if needs_legacy_torch():
             print("GPU older than Turing detected: installing torch 2.14.1 (cu126), the last build that supports it")
             torch_command = "pip install torch==2.14.1 torchvision==0.29.1 --extra-index-url https://download.pytorch.org/whl/cu126"
-        run(f'"{python}" -m {torch_command}', "Installing torch and torchvision", "Couldn't install torch", live=True)
+        uv = uv_executable()
+        if uv and torch_command.startswith("pip "):
+            # uv tries the extra index first; best-match also finds torchvision on PyPI when that index has an older one
+            run(f'"{uv}" {pip_to_uv(torch_command)} --python "{python}" --index-strategy unsafe-best-match', "Installing torch and torchvision", "Couldn't install torch", live=True)
+        else:
+            run(f'"{python}" -m {torch_command}', "Installing torch and torchvision", "Couldn't install torch", live=True)
         startup_timer.record("install torch")
 
     _heal_python313_numpy()
@@ -523,8 +679,9 @@ def prepare_environment():
         except importlib.metadata.PackageNotFoundError:
             legacy_rs_dist = None
         if legacy_rs_dist is not None:
+            uv = uv_executable()
             run(
-                f'"{python}" -m pip uninstall -y gradio_rangeslider',
+                f'"{uv}" pip uninstall gradio_rangeslider --python "{python}"' if uv else f'"{python}" -m pip uninstall -y gradio_rangeslider',
                 desc="Uninstalling legacy gradio_rangeslider",
                 errdesc="Couldn't uninstall legacy gradio_rangeslider",
                 live=default_command_live,
