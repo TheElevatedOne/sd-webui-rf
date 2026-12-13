@@ -74,10 +74,7 @@ class USDUpscaler():
         self.scales = enumerate(scales)
 
     def upscale(self):
-        # Log info
-        print(f"Canva size: {self.p.width}x{self.p.height}")
-        print(f"Image size: {self.image.width}x{self.image.height}")
-        print(f"Scale factor: {self.scale_factor}")
+        self.source_size = self.image.size  # for print_info, which runs after the resize
         # Check upscaler is not empty
         if self.upscaler.name == "None":
             self.image = self.image.resize((self.p.width, self.p.height), resample=Image.LANCZOS)
@@ -86,7 +83,6 @@ class USDUpscaler():
         self.get_factors()
         # Upscaling image over all factors
         for index, value in self.scales:
-            print(f"Upscaling iteration {index+1} with scale factor {value}")
             self.image = self.upscaler.scaler.upscale(self.image, value, self.upscaler.data_path)
         # Resize image to set values
         self.image = self.image.resize((self.p.width, self.p.height), resample=Image.LANCZOS)
@@ -124,11 +120,11 @@ class USDUpscaler():
         state.job_count = redraw_job_count + seams_job_count
 
     def print_info(self):
-        print(f"Tile size: {self.redraw.tile_width}x{self.redraw.tile_height}")
-        print(f"Tiles amount: {self.rows * self.cols}")
-        print(f"Grid: {self.rows}x{self.cols}")
-        print(f"Redraw enabled: {self.redraw.enabled}")
-        print(f"Seams fix mode: {self.seams_fix.mode.name}")
+        # one line instead of nine (canvas, image, scale, iterations, tile, amount, grid, redraw, seams)
+        source_w, source_h = getattr(self, "source_size", self.image.size)
+        print(f"Ultimate SD upscale: {source_w}x{source_h} -> {self.p.width}x{self.p.height} with {self.upscaler.name}, "
+              f"{self.rows}x{self.cols} tiles of {self.redraw.tile_width}x{self.redraw.tile_height}, "
+              f"redraw {'on' if self.redraw.enabled else 'off'}, seams fix {self.seams_fix.mode.name.lower()}")
 
     def add_extra_info(self):
         self.p.extra_generation_params["Ultimate SD upscale upscaler"] = self.upscaler.name

@@ -1027,12 +1027,12 @@ def force_memory_deallocation():
         count = gc.collect()
         if count == 0:
             break
-        print(f"GC pass {i+1}: collected {count} objects")
     
     # 5. Report memory change
     post_mem = process.memory_info().rss
     mem_diff = (post_mem - pre_mem) / (1024 * 1024)
-    print(f"Memory change: {mem_diff:.2f} MB ({post_mem/(1024*1024*1024):.2f} GB total)")
+    if abs(mem_diff) >= 256:  # small changes are noise on every load
+        print(f"Memory change: {mem_diff:.2f} MB ({post_mem/(1024*1024*1024):.2f} GB total)")
     
     # Special measure for large leaks
     global peak_memory_usage, models_loaded_count
@@ -1463,7 +1463,7 @@ def load_model(checkpoint_info=None, already_loaded_state_dict=None, forced_relo
             if not hasattr(sd_model, '_separate_te_loaded'):
                 sd_text_encoder.apply_text_encoder()
             else:
-                print("Skipping apply_text_encoder() - separate TE already loaded during model initialization")
+                log.debug("Skipping apply_text_encoder() - separate TE already loaded during model initialization")
             timer.record("apply text encoder")
         except Exception as e:
             print(f"Warning: Error applying text encoder: {e}")

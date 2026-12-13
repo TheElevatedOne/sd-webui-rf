@@ -1438,7 +1438,7 @@ class ControlNetUiGroup(object):
             trigger = ControlNetUiGroup._active_model_trigger()
             if trigger is not None:
                 ControlNetUiGroup.register_all_model_changed(groups, trigger)
-            logger.info("ControlNet UI callback registered.")
+            logger.debug("ControlNet UI callback registered.")
 
         # the units of a media tab, built after img2img, once that tab has its own components
         for tabname in scripts.MEDIA_TABS:
@@ -1455,7 +1455,7 @@ class ControlNetUiGroup(object):
                 if trigger is not None:
                     ControlNetUiGroup.register_all_model_changed(groups, trigger)
                 ControlNetUiGroup.register_input_mode_sync(groups)
-                logger.info(f"ControlNet UI callback registered for the {tabname} tab.")
+                logger.debug(f"ControlNet UI callback registered for the {tabname} tab.")
 
     @staticmethod
     def on_after_component(component, **_kwargs):

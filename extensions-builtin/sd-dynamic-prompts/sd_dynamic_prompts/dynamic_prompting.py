@@ -85,6 +85,9 @@ def get_magic_prompt_device() -> torch.device:
 
 
 class Script(scripts.Script):
+    # built into reForge: it shows in the Video and Audio tabs like the other built-in scripts (see MEDIA_SCRIPTS)
+    media_tabs = ("video", "audio")
+
     def __init__(self):
         global loaded_count
 
@@ -527,7 +530,7 @@ class Script(scripts.Script):
             )
 
         if updated_count > 1:
-            logger.info(
+            logger.debug(
                 f"Prompt matrix will create {updated_count} images in a total of {p.n_iter} batches.",
             )
 

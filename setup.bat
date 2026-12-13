@@ -64,7 +64,7 @@ if "!DEV!"=="1" set GROUPS=!GROUPS! --group dev
 uv sync --inexact --link-mode=copy !GROUPS! || exit /b 1
 
 echo ==^> Checking PyTorch
-.venv\Scripts\python.exe -c "import torch; xpu = hasattr(torch, 'xpu') and torch.xpu.is_available(); cuda = torch.cuda.is_available(); print('  torch', torch.__version__ + ',', ('CUDA: ' + torch.cuda.get_device_name(0)) if cuda else ('Intel XPU: ' + torch.xpu.get_device_name(0)) if xpu else 'no GPU found, start with --skip-torch-cuda-test --use-cpu all to run on the CPU')" || exit /b 1
+.venv\Scripts\python.exe -c "import torch; xpu = hasattr(torch, 'xpu') and torch.xpu.is_available(); cuda = torch.cuda.is_available(); print('  torch', torch.__version__ + ',', ('CUDA: ' + torch.cuda.get_device_name(0)) if cuda else ('Intel XPU: ' + torch.xpu.get_device_name(0)) if xpu else 'no GPU found, start with --skip-torch-cuda-test --always-cpu to run on the CPU')" || exit /b 1
 
 set LOCKHASH=
 for /f "skip=1 tokens=1" %%H in ('certutil -hashfile uv.lock SHA256 ^| findstr /v ":"') do if not defined LOCKHASH set LOCKHASH=%%H

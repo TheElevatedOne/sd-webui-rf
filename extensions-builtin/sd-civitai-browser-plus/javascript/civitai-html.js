@@ -767,7 +767,7 @@ function cancelAllDl() {
 function setSortable() {
     new Sortable(document.getElementById('queue_list'), {
         onEnd: function(evt) {
-            const gradio_input = document.querySelector('#civitai_dl_list.prose').innerHTML;
+            const gradio_input = dlListContent().innerHTML;
             const gradio_html = gradioApp().querySelector('#queue_html_input textarea');
             let output = gradioApp().querySelector('#arrange_dl_id textarea');
             output.value = evt.item.getAttribute('dl_id') + "." +  evt.newIndex;
@@ -786,6 +786,13 @@ function cancelQueueDl() {
     updateInput(cancelBtn);cancelBtn
 }
 
+// The element holding the queue list's HTML: Gradio 3 put the prose class on #civitai_dl_list itself,
+// Gradio 6 nests the HTML a few levels below it.
+function dlListContent() {
+    const item = document.querySelector('#civitai_dl_list .civitai_nonqueue_list');
+    return (item && item.parentElement) || document.querySelector('#civitai_dl_list .prose') || document.querySelector('#civitai_dl_list');
+}
+
 function setDownloadProgressBar() {
     const gradio_html = gradioApp().querySelector('#queue_html_input textarea');
     let browserContainer = document.querySelector('#DownloadProgress');
@@ -796,6 +803,11 @@ function setDownloadProgressBar() {
     }
 
     let dlList = document.getElementById('civitai_dl_list');
+    if (!dlList) {  // queue tab not mounted yet (Gradio 6): mount it and try again
+        mountDownloadQueueTab();
+        setTimeout(setDownloadProgressBar, 500);
+        return;
+    }
     let nonQueue = dlList.querySelector('.civitai_nonqueue_list');
     let dlItem = dlList.querySelector('.civitai_dl_item');
     let dlBtn = dlItem.querySelector('.dl_action_btn > span');
@@ -834,7 +846,7 @@ function setDownloadProgressBar() {
             dlItem.className = 'civitai_dl_item_completed';
             dlProgressBar.textContent = 'Completed';
             dlProgressBar.style.width = '100%';
-            const gradio_input = document.querySelector('#civitai_dl_list.prose').innerHTML;
+            const gradio_input = dlListContent().innerHTML;
             gradio_html.value = gradio_input
             updateInput(gradio_html);
             return;
@@ -849,7 +861,7 @@ function setDownloadProgressBar() {
             dlItem.className = 'civitai_dl_item_failed';
             dlProgressBar.textContent = 'Cancelled';
             dlProgressBar.style.width = "0%";
-            const gradio_input = document.querySelector('#civitai_dl_list.prose').innerHTML;
+            const gradio_input = dlListContent().innerHTML;
             gradio_html.value = gradio_input
             updateInput(gradio_html);
             return;
@@ -867,7 +879,7 @@ function setDownloadProgressBar() {
                 nonQueue.appendChild(item);
                 item.className = 'civitai_dl_item_failed';
             });
-            const gradio_input = document.querySelector('#civitai_dl_list.prose').innerHTML;
+            const gradio_input = dlListContent().innerHTML;
             gradio_html.value = gradio_input
             updateInput(gradio_html);
             return;
@@ -879,7 +891,7 @@ function setDownloadProgressBar() {
             dlItem.className = 'civitai_dl_item_failed';
             dlProgressBar.textContent = 'Failed';
             dlProgressBar.style.width = "0%";
-            const gradio_input = document.querySelector('#civitai_dl_list.prose').innerHTML;
+            const gradio_input = dlListContent().innerHTML;
             gradio_html.value = gradio_input
             updateInput(gradio_html);
             return;
@@ -895,7 +907,7 @@ function removeDlItem(dl_id, element) {
     output.value = dl_id
     updateInput(output);
 
-    const gradio_input = document.querySelector('#civitai_dl_list.prose').innerHTML;
+    const gradio_input = dlListContent().innerHTML;
     gradio_html.value = gradio_input;
     updateInput(gradio_html);
 }
@@ -1166,8 +1178,23 @@ function civitaiStep(name, fn) {
     }
 }
 
+// Gradio 6 mounts a sub-tab only once it is opened, and keeps it afterwards. The download scripts fill the
+// Download Queue list while the Browser tab is open, so open the queue tab once (and go back) to mount it.
+function mountDownloadQueueTab() {
+    if (document.getElementById('civitai_dl_list')) return true;
+    const root = document.getElementById('tab_civitai_interface');
+    const queueBtn = root && [...root.querySelectorAll('button[role="tab"]')].find(b => b.textContent.trim() === 'Download Queue');
+    const browserBtn = document.getElementById('browserTab-button');
+    if (!queueBtn || !browserBtn || root.offsetParent === null) return false;
+    const wasBrowser = browserBtn.getAttribute('aria-selected') === 'true';
+    queueBtn.click();
+    if (wasBrowser) setTimeout(() => browserBtn.click(), 0);
+    return true;
+}
+
 function onPageLoad() {
     civitaiStep('icons', () => updateSVGIcons());
+    civitaiStep('mount-queue-tab', mountDownloadQueueTab);
 
     let subfolderDiv = document.querySelector("#settings_civitai_browser_plus > div > div");
     let downloadDiv = document.querySelector("#settings_civitai_browser_download > div > div");

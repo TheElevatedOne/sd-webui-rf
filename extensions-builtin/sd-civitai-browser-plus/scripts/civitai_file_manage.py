@@ -510,7 +510,7 @@ def send_to_browser(model_name, content_type, click_first_item):
         gr.update(value=output_html), # Card HTML
         gr.update(interactive=False), # Prev Button
         gr.update(interactive=False), # Next Button 
-        gr.update(value=1, maximum=1), # Page Slider
+        gr.update(value=1, maximum=2, interactive=False), # Page Slider (Gradio 6 refuses maximum == minimum)
         gr.update(value=number) # Click first card trigger 
     )
 

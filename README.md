@@ -85,7 +85,7 @@ The first `./launch.sh` runs `./setup.sh`, which detects the GPU, installs PyTor
 | `--cuda-legacy` | 2.14.1, CUDA 12.6 | NVIDIA Maxwell, Pascal, Volta                     |
 | `--rocm`        | 2.14.1, ROCm 7.2  | AMD on Linux                                      |
 | `--xpu`         | 2.15.0, XPU       | Intel Arc / Core Ultra (starts with `--use-ipex`) |
-| `--cpu`         | 2.15.0, CPU       | No GPU (starts with `--use-cpu all`, slow)        |
+| `--cpu`         | 2.15.0, CPU       | No GPU (starts with `--always-cpu`, slow)          |
 | (macOS)         | 2.15.0            | Apple Silicon, MPS                                |
 
 ```sh

@@ -26,7 +26,8 @@ class MemUsageMonitor(threading.Thread):
             self.cuda_mem_get_info()
             torch.cuda.memory_stats(self.device)
         except Exception as e:  # AMD or whatever
-            print(f"Warning: caught exception '{e}', memory monitor disabled")
+            if torch.cuda.is_available():  # on the CPU there is no VRAM to monitor, nothing to warn about
+                print(f"Warning: caught exception '{e}', memory monitor disabled")
             self.disabled = True
 
     def cuda_mem_get_info(self):

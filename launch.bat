@@ -52,7 +52,7 @@ if "!INSTALLED!"=="xpu" (
 )
 if "!INSTALLED!"=="cpu" (
     echo  %COMMANDLINE_ARGS% !WEBUI_ARGS! | findstr /i /c:"--skip-torch-cuda-test" >nul || set WEBUI_ARGS=!WEBUI_ARGS! --skip-torch-cuda-test
-    echo  %COMMANDLINE_ARGS% !WEBUI_ARGS! | findstr /i /c:"--use-cpu" >nul || set WEBUI_ARGS=!WEBUI_ARGS! --use-cpu all
+    echo  %COMMANDLINE_ARGS% !WEBUI_ARGS! | findstr /i /c:"--always-cpu" >nul || set WEBUI_ARGS=!WEBUI_ARGS! --always-cpu
 )
 
 :: Keep the window open when started by double-click, so errors stay readable.

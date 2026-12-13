@@ -224,12 +224,12 @@ def on_ui_tabs():
                         tile_count_slider = gr.Slider(label="Tile count:", minimum=1, maximum=100, value=15, step=1)
                     with gr.Row(elem_id="save_set_box"):
                         save_settings = gr.Button(value="Save settings as default", elem_id="save_set_btn")
-                search_term = gr.Textbox(label="", placeholder="Search CivitAI", elem_id="searchBox")
+                search_term = gr.Textbox(label="Search", show_label=False, placeholder="Search CivitAI", elem_id="searchBox")
                 refresh = gr.Button(value="", elem_id=refreshbtn)
             with gr.Row(elem_id=header):
                 with gr.Row(elem_id="pageBox"):
                     get_prev_page = gr.Button(value="Prev page", interactive=False, elem_id="pageBtn1")
-                    page_slider = gr.Slider(label='Current page:', step=1, minimum=1, maximum=1, min_width=80, elem_id="pageSlider")
+                    page_slider = gr.Slider(label='Current page:', step=1, minimum=1, maximum=2, value=1, min_width=80, elem_id="pageSlider")  # Gradio 6 refuses minimum == maximum
                     get_next_page = gr.Button(value="Next page", interactive=False, elem_id="pageBtn2")
                 with gr.Row(elem_id="pageBoxMobile"):
                     pass # Row used for button placement on mobile

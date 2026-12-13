@@ -24,6 +24,15 @@ conflicts = [[
 build-constraints = [{ name = "setuptools", specifier = "<81" }]
 
 [[package]]
+name = "absl-py"
+version = "2.5.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/1f/1d/58e2b5a6e4d703ccb2a029943d665974cb3d5a4fb2b3e3675dd03a9df10e/absl_py-2.5.1.tar.gz", hash = "sha256:286e71c82c1a38e75bbcf185f9b37d0305ad7786535107cb49bf4df9ff2e1f95", size = 118387, upload-time = "2026-10-09T08:38:58.037Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b3/7d/01e62f59e4166af1be6238d9f2b7f3453630c51b8044b412d05b5606532a/absl_py-2.5.1-py3-none-any.whl", hash = "sha256:721200f2f0e9960f2ca9dc3a2a706b201f5f75d812c158f059cbbe29eeafbdb8", size = 137673, upload-time = "2026-10-09T08:38:56.629Z" },
+]
+
+[[package]]
 name = "accelerate"
 version = "1.16.0"
 source = { registry = "https://pypi.org/simple" }
@@ -238,6 +247,21 @@ wheels = [
 ]
 
 [[package]]
+name = "cffi"
+version = "2.1.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pycparser", marker = "implementation_name != 'PyPy'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz", hash = "sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be", size = 530807, upload-time = "2026-08-03T21:21:18.939Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/54/7d/16e5a096677b5e313ca80cd5e5170efa3ea44624a82bb111925522da64b1/cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:f81b3b8f3d4e343550fa4baa0e479bba9f2d29ce9c2e9b51d1ce1718d7442fcf", size = 184719, upload-time = "2026-08-03T21:19:46.129Z" },
+    { url = "https://files.pythonhosted.org/packages/b1/db/dceb9dd5b231e1da801793f8acc9f3c52a7e1afe40bb1aae37e02b0faad5/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf", size = 221822, upload-time = "2026-08-03T21:19:52.054Z" },
+    { url = "https://files.pythonhosted.org/packages/cb/52/3fa190537004dd7f0ab860a6dc7c0175b8667f68d1e618a46f5498d30250/cffi-2.1.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:210019b6c7cf07f081b4c54635c8cf744377001350e29cc0f81c4377b4797735", size = 223597, upload-time = "2026-08-03T21:19:54.515Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/79/615cc094e2fb508cade7de88d3b4f6c4ec2bab695c97bce9153dc65aadf5/cffi-2.1.1-cp312-cp312-win_amd64.whl", hash = "sha256:f53e442b08449d42821fa4a4fba000095af9f62742a500f978a9f557ec44339a", size = 185919, upload-time = "2026-08-03T21:19:56.89Z" },
+]
+
+[[package]]
 name = "chardet"
 version = "7.7.0"
 source = { registry = "https://pypi.org/simple" }
@@ -355,6 +379,18 @@ wheels = [
 ]
 
 [[package]]
+name = "colorlog"
+version = "6.12.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "colorama", marker = "sys_platform == 'win32'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/8c/55/ba79756cb90c8d69d599d57785398ac87bba7b19c80e87f4e8a562197c93/colorlog-6.12.0.tar.gz", hash = "sha256:2a7924c1dadf18b22a0eb8b06d1c7b01d5341707ec1641eb6fcc4fde0c3e8e5f", size = 18151, upload-time = "2026-07-23T13:40:40.71Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d4/19/0b6647bf5e331521e55d2b63bfbdc210bd9cd605189273f03614a05f702d/colorlog-6.12.0-py3-none-any.whl", hash = "sha256:30d392604e9110045a2c2aeefc27d7a017abbab63f3a8aee594eac0801df784e", size = 12239, upload-time = "2026-07-23T13:40:39.562Z" },
+]
+
+[[package]]
 name = "comfy-aimdo"
 version = "0.6.2"
 source = { registry = "https://pypi.org/simple" }
@@ -400,6 +436,19 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/b9/8f/f271c42c768c76769087330e8687e9e1f088a7cd16a16985f9b1bdd1dc27/coverage-7.18.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:290dd85ee7e43a99a110c8e7506eb8f6943b651fb56f02600ba67a4c2f96be53", size = 265253, upload-time = "2026-11-29T20:34:46.564Z" },
     { url = "https://files.pythonhosted.org/packages/27/3f/96c567cff3bb1b82220de4b5d4a4b25d39f3132acf5dcce57188d052efb5/coverage-7.18.0-cp312-cp312-win_amd64.whl", hash = "sha256:87d3f47400b417932abc384b4f9bc3de6e3f2850676efad14d9b634f25d1c5d1", size = 233422, upload-time = "2026-11-29T20:34:48.999Z" },
     { url = "https://files.pythonhosted.org/packages/17/f6/f3064179ce394e3013e95d0c04b9c479893b0ae59cba2a3da35e82618065/coverage-7.18.0-py3-none-any.whl", hash = "sha256:b4f867fe47373534b6caed43cbe3882a0f14766aa272e448a1cfc78595538185", size = 222287, upload-time = "2026-11-29T20:36:42.892Z" },
+]
+
+[[package]]
+name = "cssselect2"
+version = "0.10.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "tinycss2" },
+    { name = "webencodings" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/06/00/2456b6b664c7a770989cbe3c352aac4eb962c938486f03a2e1255ae963c6/cssselect2-0.10.1.tar.gz", hash = "sha256:83b0d820ef589dabaf693289b647c2f5b410f76d285f56deba911ffa75a7b9d1", size = 35653, upload-time = "2026-08-31T21:57:42.59Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/bd/59/6b1daa3b94de8970e2a2787ba73616c2d0675d2f948ef4cad8bef7f21bc6/cssselect2-0.10.1-py3-none-any.whl", hash = "sha256:25cc4494d55985d6a6da359be48da6ce98c28dcbafa2314c383ace3fc32ec868", size = 15489, upload-time = "2026-08-31T21:57:41.162Z" },
 ]
 
 [[package]]
@@ -596,6 +645,64 @@ wheels = [
 ]
 
 [[package]]
+name = "depth-anything"
+version = "2024.1.22.0"
+source = { url = "https://github.com/huchenlei/Depth-Anything/releases/download/v1.0.0/depth_anything-2024.1.22.0-py2.py3-none-any.whl" }
+dependencies = [
+    { name = "opencv-python" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu'" },
+    { name = "torch", version = "2.14.1+rocm7.2", source = { registry = "https://download.pytorch.org/whl/rocm7.2" }, marker = "sys_platform == 'linux' and extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu'" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'linux' and sys_platform != 'win32' or sys_platform == 'win32' and extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu' or extra != 'group-11-sd-webui-rf-cpu' and extra != 'group-11-sd-webui-rf-cuda' and extra != 'group-11-sd-webui-rf-cuda-legacy' and extra != 'group-11-sd-webui-rf-rocm' and extra != 'group-11-sd-webui-rf-xpu'" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'group-11-sd-webui-rf-cpu' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu'" },
+    { name = "torch", version = "2.15.0+cu134", source = { registry = "https://download.pytorch.org/whl/cu134" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu'" },
+    { name = "torch", version = "2.15.0+xpu", source = { registry = "https://download.pytorch.org/whl/xpu" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'group-11-sd-webui-rf-rocm') and extra == 'group-11-sd-webui-rf-xpu' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu')" },
+    { name = "torchvision", version = "0.29.1+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'group-11-sd-webui-rf-cpu' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu'" },
+    { name = "torchvision", version = "0.29.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu'" },
+    { name = "torchvision", version = "0.29.1+rocm7.2", source = { registry = "https://download.pytorch.org/whl/rocm7.2" }, marker = "sys_platform == 'linux' and extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu'" },
+    { name = "torchvision", version = "0.29.1+xpu", source = { registry = "https://download.pytorch.org/whl/xpu" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'group-11-sd-webui-rf-rocm') and extra == 'group-11-sd-webui-rf-xpu' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu')" },
+    { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'linux' and sys_platform != 'win32' or sys_platform == 'win32' and extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu' or extra != 'group-11-sd-webui-rf-cpu' and extra != 'group-11-sd-webui-rf-cuda-legacy' and extra != 'group-11-sd-webui-rf-rocm' and extra != 'group-11-sd-webui-rf-xpu'" },
+]
+wheels = [
+    { url = "https://github.com/huchenlei/Depth-Anything/releases/download/v1.0.0/depth_anything-2024.1.22.0-py2.py3-none-any.whl", hash = "sha256:26c1d38b8c3c306b4a2197d725a4b989ff65f7ebcf4fb5a96a1b6db7fbd56780" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "opencv-python" },
+    { name = "torch" },
+    { name = "torchvision" },
+]
+
+[[package]]
+name = "depth-anything-v2"
+version = "2024.7.1.0"
+source = { url = "https://github.com/MackinationsAi/UDAV2-ControlNet/releases/download/v1.0.0/depth_anything_v2-2024.7.1.0-py2.py3-none-any.whl" }
+dependencies = [
+    { name = "opencv-python" },
+    { name = "torch", version = "2.14.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu'" },
+    { name = "torch", version = "2.14.1+rocm7.2", source = { registry = "https://download.pytorch.org/whl/rocm7.2" }, marker = "sys_platform == 'linux' and extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu'" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'linux' and sys_platform != 'win32' or sys_platform == 'win32' and extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu' or extra != 'group-11-sd-webui-rf-cpu' and extra != 'group-11-sd-webui-rf-cuda' and extra != 'group-11-sd-webui-rf-cuda-legacy' and extra != 'group-11-sd-webui-rf-rocm' and extra != 'group-11-sd-webui-rf-xpu'" },
+    { name = "torch", version = "2.15.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'group-11-sd-webui-rf-cpu' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu'" },
+    { name = "torch", version = "2.15.0+cu134", source = { registry = "https://download.pytorch.org/whl/cu134" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu'" },
+    { name = "torch", version = "2.15.0+xpu", source = { registry = "https://download.pytorch.org/whl/xpu" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'group-11-sd-webui-rf-rocm') and extra == 'group-11-sd-webui-rf-xpu' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu')" },
+    { name = "torchvision", version = "0.29.1+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'group-11-sd-webui-rf-cpu' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu'" },
+    { name = "torchvision", version = "0.29.1+cu126", source = { registry = "https://download.pytorch.org/whl/cu126" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu'" },
+    { name = "torchvision", version = "0.29.1+rocm7.2", source = { registry = "https://download.pytorch.org/whl/rocm7.2" }, marker = "sys_platform == 'linux' and extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu'" },
+    { name = "torchvision", version = "0.29.1+xpu", source = { registry = "https://download.pytorch.org/whl/xpu" }, marker = "(sys_platform == 'linux' or sys_platform == 'win32' or extra == 'group-11-sd-webui-rf-rocm') and extra == 'group-11-sd-webui-rf-xpu' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-macos' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu')" },
+    { name = "torchvision", version = "0.29.2", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'linux' and sys_platform != 'win32' or sys_platform == 'win32' and extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-cuda' or extra == 'group-11-sd-webui-rf-macos' or extra == 'group-11-sd-webui-rf-cpu' and (extra == 'group-11-sd-webui-rf-cuda-legacy' or extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-cuda-legacy' and (extra == 'group-11-sd-webui-rf-rocm' or extra == 'group-11-sd-webui-rf-xpu') or extra == 'group-11-sd-webui-rf-rocm' and extra == 'group-11-sd-webui-rf-xpu' or extra != 'group-11-sd-webui-rf-cpu' and extra != 'group-11-sd-webui-rf-cuda-legacy' and extra != 'group-11-sd-webui-rf-rocm' and extra != 'group-11-sd-webui-rf-xpu'" },
+]
+wheels = [
+    { url = "https://github.com/MackinationsAi/UDAV2-ControlNet/releases/download/v1.0.0/depth_anything_v2-2024.7.1.0-py2.py3-none-any.whl", hash = "sha256:6848128867d1f7c7519d88df0f88bfab89100dc5225259c4d7cb90325c308c9f" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "opencv-python" },
+    { name = "torch" },
+    { name = "torchvision" },
+]
+
+[[package]]
 name = "diffusers"
 version = "0.43.0"
 source = { registry = "https://pypi.org/simple" }
@@ -661,6 +768,19 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/79/ca/9f5dcb8bead39959454c3912266bedc4c315839cee0e0ca9f4328f4588c1/einops-0.8.0.tar.gz", hash = "sha256:63486517fed345712a8385c100cb279108d9d47e6ae59099b07657e983deae85", size = 58861, upload-time = "2024-04-28T04:07:48.041Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/44/5a/f0b9ad6c0a9017e62d4735daaeb11ba3b6c009d69a26141b258cd37b5588/einops-0.8.0-py3-none-any.whl", hash = "sha256:9572fb63046264a862693b0a87088af3bdc8c068fde03de63453cbbde245465f", size = 43223, upload-time = "2024-04-28T04:07:49.718Z" },
+]
+
+[[package]]
+name = "embreex"
+version = "4.4.0.post1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/48/8e/4099a0c88a36207c4a18a9b800b4bc6d03ef1c266cad6724a2e130ff982f/embreex-4.4.0.post1-cp312-cp312-macosx_13_0_arm64.whl", hash = "sha256:a902809f99ac7a8bf1267a4a207d415a7a7e95a8d2b5e9d443a2cc291b9c1482", size = 5052543, upload-time = "2026-10-21T22:48:32.056Z" },
+    { url = "https://files.pythonhosted.org/packages/3c/fe/49e8e481cb0f460a7949617847d4afbd573f5c5e1cb3a8c4df509e3a4e8a/embreex-4.4.0.post1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9ee31b8b40a129620e40e06ae5c0af088b12e5f52c583e43428b87a02786d6bb", size = 14593360, upload-time = "2026-10-21T22:48:37.281Z" },
+    { url = "https://files.pythonhosted.org/packages/2e/3e/218cb6cdd12e361320c0c27c47ce284500e43322bdab9ed19ad76ab92474/embreex-4.4.0.post1-cp312-cp312-win_amd64.whl", hash = "sha256:6286204fdcd75465cc458e610319c19dcf898292211755cca13da7248db172ab", size = 13124419, upload-time = "2026-10-21T22:48:40.056Z" },
 ]
 
 [[package]]
@@ -734,6 +854,14 @@ wheels = [
 ]
 
 [[package]]
+name = "flatbuffers"
+version = "25.12.19"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e8/2d/d2a548598be01649e2d46231d151a6c56d10b964d94043a335ae56ea2d92/flatbuffers-25.12.19-py2.py3-none-any.whl", hash = "sha256:7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4", size = 26661, upload-time = "2025-12-19T23:16:13.622Z" },
+]
+
+[[package]]
 name = "fonttools"
 version = "4.69.1"
 source = { registry = "https://pypi.org/simple" }
@@ -785,6 +913,22 @@ sdist = { url = "https://files.pythonhosted.org/packages/a5/d3/8650919bc3c7c6e90
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ab/6e/81d47999aebc1b155f81eca4477a616a70f238a2549848c38983f3c22a82/ftfy-6.3.1-py3-none-any.whl", hash = "sha256:7c70eb532015cd2f9adb53f101fb6c7945988d023a085d127d1573dc49dd0083", size = 44821, upload-time = "2024-10-26T00:50:33.425Z" },
 ]
+
+[[package]]
+name = "fvcore"
+version = "0.1.5.post20221221"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "iopath" },
+    { name = "numpy" },
+    { name = "pillow" },
+    { name = "pyyaml" },
+    { name = "tabulate" },
+    { name = "termcolor" },
+    { name = "tqdm" },
+    { name = "yacs" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a5/93/d056a9c4efc6c79ba7b5159cc66bb436db93d2cc46dca18ed65c59cc8e4e/fvcore-0.1.5.post20221221.tar.gz", hash = "sha256:f2fb0bb90572ae651c11c78e20493ed19b2240550a7e4bbb2d6de87bdd037860", size = 50217, upload-time = "2022-12-21T08:10:53.563Z" }
 
 [[package]]
 name = "gguf"
@@ -895,6 +1039,26 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/01/ee/02a2c011bdab74c6fb3c75474d40b3052059d95df7e73351460c8588d963/h11-0.16.0.tar.gz", hash = "sha256:4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1", size = 101250, upload-time = "2025-04-24T03:35:25.427Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl", hash = "sha256:63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86", size = 37515, upload-time = "2025-04-24T03:35:24.344Z" },
+]
+
+[[package]]
+name = "handrefinerportable"
+version = "2024.2.12.0"
+source = { url = "https://github.com/huchenlei/HandRefinerPortable/releases/download/v1.0.1/handrefinerportable-2024.2.12.0-py2.py3-none-any.whl" }
+dependencies = [
+    { name = "mediapipe" },
+    { name = "rtree" },
+    { name = "trimesh", extra = ["easy"] },
+]
+wheels = [
+    { url = "https://github.com/huchenlei/HandRefinerPortable/releases/download/v1.0.1/handrefinerportable-2024.2.12.0-py2.py3-none-any.whl", hash = "sha256:1e6c702905919f4c49bcb2db7b20d334e8458a7555cd57630600584ec38ca6a9" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "mediapipe" },
+    { name = "rtree" },
+    { name = "trimesh", extras = ["easy"] },
 ]
 
 [[package]]
@@ -1140,6 +1304,17 @@ wheels = [
 ]
 
 [[package]]
+name = "iopath"
+version = "0.1.10"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "portalocker" },
+    { name = "tqdm" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/72/73/b3d451dfc523756cf177d3ebb0af76dc7751b341c60e2a21871be400ae29/iopath-0.1.10.tar.gz", hash = "sha256:3311c16a4d9137223e20f141655759933e1eda24f8bff166af834af3c645ef01", size = 42226, upload-time = "2022-07-09T19:00:50.866Z" }
+
+[[package]]
 name = "jinja2"
 version = "3.1.6"
 source = { registry = "https://pypi.org/simple" }
@@ -1324,6 +1499,49 @@ wheels = [
 ]
 
 [[package]]
+name = "lxml"
+version = "6.2.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz", hash = "sha256:6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6", size = 4483231, upload-time = "2026-11-29T18:01:38.145Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0b/77/72079f7cdbce15378a5a615cb2ea6b9b6e94a6e5ad5ca6a1d9cc74693746/lxml-6.2.1-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:55b9e8ce2531603df4e7e82b2b9a8a9bbd76280cc690e305833e639e0824d85e", size = 8806413, upload-time = "2026-11-29T18:06:04.925Z" },
+    { url = "https://files.pythonhosted.org/packages/63/88/924e0dc08694237ebc66e2ac79b20900a9aa86954bf9ee789ead8d24ed7d/lxml-6.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:dbddc40890ba9aa021709f81f74ece3af741cdcc49c2e385822c455695ad37d8", size = 5114015, upload-time = "2026-11-29T18:06:12.227Z" },
+    { url = "https://files.pythonhosted.org/packages/34/63/2a5d801dd93a07a04e68fa90dd6ea666c4137607600bc2f4cd341f6be1d0/lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:0871dd64bfd2e230a8ed6d05edcd94add024f8449f973a19dfec53708917ffc8", size = 5274593, upload-time = "2026-11-29T18:06:18.376Z" },
+    { url = "https://files.pythonhosted.org/packages/7b/22/53d6f2d27a3d5e2057299352251a535b341e50a28123b6e8f873a8df21e5/lxml-6.2.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:d1d84cc7a5a8cf59fb0b5de054802e505ccf7b2d2b4c5a0b218511560fcf42fa", size = 5295711, upload-time = "2026-11-29T18:06:35.688Z" },
+    { url = "https://files.pythonhosted.org/packages/37/bd/822783f1e397ccb35974250e765e7cb9b727ca0716a35b82c4be47cb9239/lxml-6.2.1-cp312-cp312-win_amd64.whl", hash = "sha256:104de12ae0c6fae326225dd5f4b04e73226378acab0e4656b151515a7ab8fff7", size = 4067467, upload-time = "2026-11-29T18:06:39.236Z" },
+]
+
+[[package]]
+name = "manifold3d"
+version = "4.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/0c/be/f2f46848bc490adc1823d843152bcc5a4f0fda78a329f68163cb9df89e53/manifold3d-4.0.0.tar.gz", hash = "sha256:376129bc33ab3dcbde27ab01b123981765014c1a6681f5a1f5975b308a168ecc", size = 413008, upload-time = "2026-12-09T05:31:47.824Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/45/64/7f40024dbf8c3c32f6931669c9338f9cff3a24c6f53c836d0560e5cef50b/manifold3d-4.0.0-cp312-cp312-macosx_10_14_universal2.whl", hash = "sha256:77ebc2209b6ac01fea81dfbf3b88aa062054e1250b60e7be069af41adaaf8595", size = 2114631, upload-time = "2026-12-09T05:30:34.113Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/fe/8755168904f975271a698d6026463d3c2f635a4c1c03762cf4e2218aa24c/manifold3d-4.0.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:66286df80aab821f62f892c9131529233a540f5532fded78596933cd75cc2918", size = 1010616, upload-time = "2026-12-09T05:30:36.991Z" },
+    { url = "https://files.pythonhosted.org/packages/82/a1/e995ea8f1bcee36a411e7a6562a7a510b78d2e64bd265f8378f3fdf5ee67/manifold3d-4.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a254da59383757433c932aada68a3b016495678eeb86d428f287189fefbc6db4", size = 1573641, upload-time = "2026-12-09T05:30:40.312Z" },
+    { url = "https://files.pythonhosted.org/packages/f8/2a/ce67fe14e24fb623bd4c6bdd8ba2c29acbdef1376d3b7100926c2270bc0a/manifold3d-4.0.0-cp312-cp312-win_amd64.whl", hash = "sha256:f9755f3a131390d5290fb45527c9b2d697b8ff8873a74ee2dc43b482c7db6f74", size = 1167059, upload-time = "2026-12-09T05:30:42.07Z" },
+]
+
+[[package]]
+name = "mapbox-earcut"
+version = "2.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/aa/14/8505f246191c41da54a64a4d6c30049ed47b6047930d8f0de328dadb06ee/mapbox_earcut-2.1.0.tar.gz", hash = "sha256:fb0c1e43581a635bbaabf4a5149009014d370c515816c4d5a7d8118477f28d48", size = 46744, upload-time = "2026-09-08T19:01:06.749Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/67/3e/d93e98c76afad5075151d6e19a8446092a53fd42823f4734138dbc74fd5b/mapbox_earcut-2.1.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:4e392807f3e25f268826ece0f32739f0410ac46eebf70f06e701950297292d7c", size = 66308, upload-time = "2026-09-08T18:59:42.656Z" },
+    { url = "https://files.pythonhosted.org/packages/9d/d0/9557f5d60e21c434cf87d70fe056899eb6b7ee8cf7755c556e06c77c8dab/mapbox_earcut-2.1.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5592b56bf6ba66c1d360edf019c7708c8ec9ab6b71b336e457f4660a077676ed", size = 76846, upload-time = "2026-09-08T18:59:45.248Z" },
+    { url = "https://files.pythonhosted.org/packages/be/d5/8cbe09f35d6dedccfc90d7823bbdf7782e0665134dd5abd53d18e2ad1bc7/mapbox_earcut-2.1.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:ace5e2f5f53d742fffdb795c66e8387b0cca04ecf11588fbb8ab14150f30f214", size = 174324, upload-time = "2026-09-08T18:59:48.087Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/58/b1021f9065d315a5d325a913cc76c996a1629fb032df9c3fa5c9939bf692/mapbox_earcut-2.1.0-cp312-cp312-win_amd64.whl", hash = "sha256:eeea00eeb70873d840290e98471671d02e4ac0536b847b785177a14001e33a95", size = 279405, upload-time = "2026-09-08T18:59:50.936Z" },
+]
+
+[[package]]
 name = "markdown-it-py"
 version = "4.3.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1377,6 +1595,25 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d6/54/cfe61301667036ec958cb99bd3efefba235e65cdeb9c84d24a8293ba1d90/mdurl-0.1.2.tar.gz", hash = "sha256:bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba", size = 8729, upload-time = "2022-08-14T12:40:10.846Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl", hash = "sha256:84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8", size = 9979, upload-time = "2022-08-14T12:40:09.779Z" },
+]
+
+[[package]]
+name = "mediapipe"
+version = "1.4.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "absl-py" },
+    { name = "certifi" },
+    { name = "flatbuffers" },
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "opencv-contrib-python" },
+    { name = "sounddevice" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7f/28/e8553478aa3690c3c6fe23ea8e75c997742facc8a534b39f978b69a7c01d/mediapipe-1.4.0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:375da7a3b4e4d5ffbcdbef53b849bc51e029c0d8a306da961df43a2964710b31", size = 33531870, upload-time = "2026-12-11T21:38:59.009Z" },
+    { url = "https://files.pythonhosted.org/packages/14/e0/bbdf6948cc8013ba8fd694c3ea91759b2d077d1fb91fe71eef91e19cb6cf/mediapipe-1.4.0-py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:cb7847db594a20f00b057105000508492d00af1036824528c9a206e29a8f6b76", size = 41896337, upload-time = "2026-12-11T21:39:05.231Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/d7/39833dd73c62f82802000b98c579a7e0beabb0b0a67b26c2536ccb0f1582/mediapipe-1.4.0-py3-none-win_amd64.whl", hash = "sha256:584822d48995141ba4ee0611b710258dfbe06ec8e413ccbe0de52a903d20daef", size = 34730902, upload-time = "2026-12-11T21:39:07.988Z" },
 ]
 
 [[package]]
@@ -2044,6 +2281,22 @@ wheels = [
 ]
 
 [[package]]
+name = "onnxruntime"
+version = "1.26.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "flatbuffers" },
+    { name = "numpy" },
+    { name = "packaging" },
+    { name = "protobuf" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/81/b1/d111b1df656761f980d9e298a60039a9cb66036b1d039e777537743d0ac3/onnxruntime-1.26.0-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:05b028781b322ad74b57ce5b50aa5280bb1fe96ceec334628ade681e0b24c1ac", size = 18016624, upload-time = "2026-05-12T00:41:01.735Z" },
+    { url = "https://files.pythonhosted.org/packages/7c/43/2a4e04f8dbeffad19bbcced4bcd4289bf478921518437404d6b92bdf213b/onnxruntime-1.26.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9b6dd70599005bd1bf29779f04a91978b92b5e719c11a20068a8f8e535f725b6", size = 18185439, upload-time = "2026-05-08T19:07:36.299Z" },
+    { url = "https://files.pythonhosted.org/packages/44/fc/026d0a7162b9c2153dac292baea9e027c42304dc1d9dc6f8ff5b4cfbaedd/onnxruntime-1.26.0-cp312-cp312-win_amd64.whl", hash = "sha256:a26374dc7fbcaae593601086b242120e13f2310558df0991da6dd8b8fac00414", size = 13026427, upload-time = "2026-05-08T19:08:03.503Z" },
+]
+
+[[package]]
 name = "open-clip-torch"
 version = "2.30.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2069,6 +2322,20 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/28/71/133f3eb549d61a937e488805046baaee9eda4acfa8f8cbf01f43f64d2654/open_clip_torch-2.30.0.tar.gz", hash = "sha256:9a635e542a4fb83b268ec8ba2585698e2d5badcb1a517d26dcb49dff1a64c49f", size = 1485046, upload-time = "2025-01-04T16:10:54.258Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/be/86/6ba3921b9fc0c83fd1838b1fb197973245994258586887876625eda732f8/open_clip_torch-2.30.0-py3-none-any.whl", hash = "sha256:68343092181a03a6a0b3ba8a3529856e40299d4c06bc83082ce73e0ba438187a", size = 1514664, upload-time = "2025-01-04T16:10:51.372Z" },
+]
+
+[[package]]
+name = "opencv-contrib-python"
+version = "4.11.0.86"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ef/51/3ceb85ecff5f26994b7aae2922b1aa38148dbfe88cab13d63bc6facbac88/opencv-contrib-python-4.11.0.86.tar.gz", hash = "sha256:4ff773dab44911da366b906621c9592d4eb96f6ad3777098933a23f064aab38e", size = 150559874, upload-time = "2025-01-16T13:53:08.425Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f3/78/b504ca8f7a312918d184e0b8093c62bc9a110d8154f658b591ef5c020d65/opencv_contrib_python-4.11.0.86-cp37-abi3-macosx_13_0_arm64.whl", hash = "sha256:d911cedc511d98f79994580b245d59fc97f57f0f9923a99945d8b92c7ac671f6", size = 46276766, upload-time = "2025-01-16T13:52:46.131Z" },
+    { url = "https://files.pythonhosted.org/packages/f7/13/756b13b8d5d417a0b4c3bf6ceafb59df0ed05cec7fedc2490bbbf5e60ebc/opencv_contrib_python-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:c47c0ef1098461cdc6fa1cdce4c942b8ec974c87423f4b5951443d26bb9ae407", size = 69098423, upload-time = "2025-01-16T13:52:46.84Z" },
+    { url = "https://files.pythonhosted.org/packages/0d/c6/146487546adc4726f0be591a65b466973feaa58cc3db711087e802e940fb/opencv_contrib_python-4.11.0.86-cp37-abi3-win_amd64.whl", hash = "sha256:654758a9ae8ca9a75fca7b64b19163636534f0eedffe1e14c3d7218988625c8d", size = 46185163, upload-time = "2025-01-16T13:52:39.745Z" },
 ]
 
 [[package]]
@@ -2206,6 +2473,15 @@ wheels = [
 ]
 
 [[package]]
+name = "portalocker"
+version = "4.4.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/7f/d9/586fb0510fdfbd95a86f9d5c5046463aca41a55f6573d1a5a082a62e0acb/portalocker-4.4.2.tar.gz", hash = "sha256:7ac85bb2aa3c7873bf2ac72586fc6154afa4671ac786994a16617a6b7ccb3e5e", size = 310698, upload-time = "2026-10-28T00:24:58.214Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e8/43/bca094221a0f9f592fe1e982d090a92075aa302ecaa92c94cc6268a39b2c/portalocker-4.4.2-py3-none-any.whl", hash = "sha256:e661b91af34fc1806740f8e0e42990fe55cd85cbae55675ac48a400a9656a51b", size = 129702, upload-time = "2026-10-28T00:24:56.625Z" },
+]
+
+[[package]]
 name = "propcache"
 version = "0.5.4"
 source = { registry = "https://pypi.org/simple" }
@@ -2237,6 +2513,28 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/af/4d/389441079ecef400e2551a3933224885a7bde6b8a4810091d628cdd75afe/psutil-5.9.5-cp36-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:89518112647f1276b03ca97b65cc7f64ca587b1eb0278383017c2a0dcc26cbe4", size = 282082, upload-time = "2023-04-17T18:25:00.863Z" },
     { url = "https://files.pythonhosted.org/packages/86/f3/23e4e4e7ec7855d506ed928756b04735c246b14d9f778ed7ffaae18d8043/psutil-5.9.5-cp36-abi3-win_amd64.whl", hash = "sha256:b258c0c1c9d145a1d5ceffab1134441c4c5113b2417fafff7315a917a026c3c9", size = 255148, upload-time = "2023-04-17T18:25:09.779Z" },
     { url = "https://files.pythonhosted.org/packages/ed/98/2624954f83489ab13fde2b544baa337d5578c07eee304d320d9ba56e1b1f/psutil-5.9.5-cp38-abi3-macosx_11_0_arm64.whl", hash = "sha256:c607bb3b57dc779d55e1554846352b4e358c10fff3abf3514a7a6601beebdb30", size = 246094, upload-time = "2023-04-17T18:25:14.584Z" },
+]
+
+[[package]]
+name = "pycollada"
+version = "0.9.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+    { name = "python-dateutil" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/5a/8d/52a5364a17eb96129962cae8d3ee7658775e085ad0ba38388684ad5944e9/pycollada-0.9.3.tar.gz", hash = "sha256:c34d6dcf0fe2eba5896f71c96d37a1c0fe1a61f08440fa0cfcec3dc2895d3302", size = 110826, upload-time = "2026-01-24T15:45:23.625Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/07/86/f1f61b7a0701f9d1299e5293d083318019f91021a4d449f94d59dbe024e4/pycollada-0.9.3-py3-none-any.whl", hash = "sha256:636e6496f60987586db82455ea7bbd9ade775e8181c6590c83b698b6cd53a9f5", size = 129206, upload-time = "2026-01-24T15:45:22.182Z" },
+]
+
+[[package]]
+name = "pycparser"
+version = "3.12"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/cb/27/eeb9f307bf07060f3d9f9aa0fb8c15b01bdfded0a941e4b2719c7f94cacd/pycparser-3.12.tar.gz", hash = "sha256:f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6", size = 158785, upload-time = "2026-10-22T13:40:03.56Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl", hash = "sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e", size = 62600, upload-time = "2026-10-22T13:40:02.021Z" },
 ]
 
 [[package]]
@@ -2461,6 +2759,19 @@ wheels = [
 ]
 
 [[package]]
+name = "reportlab"
+version = "5.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "charset-normalizer" },
+    { name = "pillow" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/89/22/c18474be40b9bbb52fdb7051177d4d25f1ea59fada17eb181026411e93b1/reportlab-5.1.0.tar.gz", hash = "sha256:6878200464527e87672d19e9f7cfc6bb890e3a6931e74ac6a1a8d1754aa55671", size = 4109612, upload-time = "2026-10-22T07:26:43.307Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4a/3c/bf68d44f160b44685fc714f746a954c71d0091b3dc4fd3c8670154b44841/reportlab-5.1.0-py3-none-any.whl", hash = "sha256:59fdbaec5efe437095ad1d7292ec9a271c8ca2d3ec75e889c6e61400929b90df", size = 2018647, upload-time = "2026-10-22T07:26:40.754Z" },
+]
+
+[[package]]
 name = "requests"
 version = "2.34.2"
 source = { registry = "https://pypi.org/simple" }
@@ -2510,6 +2821,18 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/32/c3/bb59ba16a6b4a57995d15b8c04c00f28df3b938c4dcdde48fbe0f73edb0c/rpds_py-2026.9.1-pp312-pypy312_pp73-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:d1028417bb44037eb3069c1009bd7b7277212876cda22fbe565b0bca9fab6d2c", size = 380748, upload-time = "2026-10-04T16:32:17.727Z" },
     { url = "https://files.pythonhosted.org/packages/ba/a5/9672e532fe02cd3b92c78cfd8743abca939d96853006c63835009a1ecb6f/rpds_py-2026.9.1-pp312-pypy312_pp73-musllinux_1_2_x86_64.whl", hash = "sha256:6b9bf3135b4ad5981df9a73d71a35272d650a2985ae9c2746357b24d59de2448", size = 591126, upload-time = "2026-10-04T16:32:29.274Z" },
     { url = "https://files.pythonhosted.org/packages/b7/55/4b2fa381a583760aea5c92841e4e928a358e1c6511b129219e9c2826a226/rpds_py-2026.9.1-pp312-pypy312_pp80-macosx_11_0_arm64.whl", hash = "sha256:b242c27c8f836305a4a72df9cdd564386ac57b807bd252a063223331c9316b37", size = 346877, upload-time = "2026-10-04T16:32:34.061Z" },
+]
+
+[[package]]
+name = "rtree"
+version = "1.4.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/95/09/7302695875a019514de9a5dd17b8320e7a19d6e7bc8f85dcfb79a4ce2da3/rtree-1.4.1.tar.gz", hash = "sha256:c6b1b3550881e57ebe530cc6cffefc87cd9bf49c30b37b894065a9f810875e46", size = 52425, upload-time = "2025-08-13T19:32:01.413Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f3/cf/2710b6fd6b07ea0aef317b29f335790ba6adf06a28ac236078ed9bd8a91d/rtree-1.4.1-py3-none-macosx_11_0_arm64.whl", hash = "sha256:a7e48d805e12011c2cf739a29d6a60ae852fb1de9fc84220bbcef67e6e595d7d", size = 436325, upload-time = "2025-08-13T19:31:52.367Z" },
+    { url = "https://files.pythonhosted.org/packages/d1/75/e5d44be90525cd28503e7f836d077ae6663ec0687a13ba7810b4114b3668/rtree-1.4.1-py3-none-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:12de4578f1b3381a93a655846900be4e3d5f4cd5e306b8b00aa77c1121dc7e8c", size = 507644, upload-time = "2025-08-13T19:31:55.164Z" },
+    { url = "https://files.pythonhosted.org/packages/e9/a4/c2292b95246b9165cc43a0c3757e80995d58bc9b43da5cb47ad6e3535213/rtree-1.4.1-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:f155bc8d6bac9dcd383481dee8c130947a4866db1d16cb6dff442329a038a0dc", size = 1555140, upload-time = "2025-08-13T19:31:58.031Z" },
+    { url = "https://files.pythonhosted.org/packages/74/25/5282c8270bfcd620d3e73beb35b40ac4ab00f0a898d98ebeb41ef0989ec8/rtree-1.4.1-py3-none-win_amd64.whl", hash = "sha256:efe125f416fd27150197ab8521158662943a40f87acab8028a1aac4ad667a489", size = 389358, upload-time = "2025-08-13T19:31:59.247Z" },
 ]
 
 [[package]]
@@ -2609,16 +2932,20 @@ dependencies = [
     { name = "colorama" },
     { name = "comfy-aimdo" },
     { name = "comfy-kitchen" },
+    { name = "depth-anything" },
+    { name = "depth-anything-v2" },
     { name = "diffusers" },
     { name = "diskcache" },
     { name = "dynamicprompts", extra = ["magicprompt"] },
     { name = "einops" },
     { name = "facexlib" },
     { name = "fastapi" },
+    { name = "fvcore" },
     { name = "gguf" },
     { name = "gitpython" },
     { name = "gradio" },
     { name = "gradio-client" },
+    { name = "handrefinerportable" },
     { name = "hf-gradio" },
     { name = "httpcore" },
     { name = "httpx" },
@@ -2628,9 +2955,11 @@ dependencies = [
     { name = "kernels" },
     { name = "kornia" },
     { name = "lark" },
+    { name = "mediapipe" },
     { name = "ninja" },
     { name = "numpy" },
     { name = "omegaconf" },
+    { name = "onnxruntime" },
     { name = "open-clip-torch" },
     { name = "packaging" },
     { name = "piexif" },
@@ -2653,6 +2982,7 @@ dependencies = [
     { name = "spandrel" },
     { name = "spandrel-extra-arches" },
     { name = "starlette" },
+    { name = "svglib" },
     { name = "timm" },
     { name = "tokenizers" },
     { name = "tomesd" },
@@ -2711,16 +3041,20 @@ requires-dist = [
     { name = "colorama", specifier = "==0.4.6" },
     { name = "comfy-aimdo", specifier = "==0.6.2" },
     { name = "comfy-kitchen", specifier = "==0.2.43" },
+    { name = "depth-anything", url = "https://github.com/huchenlei/Depth-Anything/releases/download/v1.0.0/depth_anything-2024.1.22.0-py2.py3-none-any.whl" },
+    { name = "depth-anything-v2", url = "https://github.com/MackinationsAi/UDAV2-ControlNet/releases/download/v1.0.0/depth_anything_v2-2024.7.1.0-py2.py3-none-any.whl" },
     { name = "diffusers", specifier = "==0.43.0" },
     { name = "diskcache", specifier = "==5.6.3" },
     { name = "dynamicprompts", extras = ["attentiongrabber", "magicprompt"], specifier = "==0.34.2" },
     { name = "einops", specifier = "==0.8.0" },
     { name = "facexlib", specifier = "==0.3.0" },
     { name = "fastapi", specifier = "==0.168.0" },
+    { name = "fvcore", specifier = "==0.1.5.post20221221" },
     { name = "gguf", specifier = "==0.19.0" },
     { name = "gitpython", specifier = "==3.1.32" },
     { name = "gradio", specifier = "==6.33.0" },
     { name = "gradio-client", specifier = "==2.7.2" },
+    { name = "handrefinerportable", url = "https://github.com/huchenlei/HandRefinerPortable/releases/download/v1.0.1/handrefinerportable-2024.2.12.0-py2.py3-none-any.whl" },
     { name = "hf-gradio", specifier = "==0.4.1" },
     { name = "httpcore", specifier = "==1.0.9" },
     { name = "httpx", specifier = "==0.29.0" },
@@ -2730,9 +3064,11 @@ requires-dist = [
     { name = "kernels", specifier = "==0.19.1" },
     { name = "kornia", specifier = "==0.8.0" },
     { name = "lark", specifier = "==1.2.2" },
+    { name = "mediapipe", specifier = "==1.4.0" },
     { name = "ninja" },
     { name = "numpy", specifier = "==1.26.4" },
     { name = "omegaconf", specifier = "==2.2.3" },
+    { name = "onnxruntime", specifier = "==1.26.0" },
     { name = "open-clip-torch", specifier = "==2.30.0" },
     { name = "packaging" },
     { name = "piexif", specifier = "==1.1.3" },
@@ -2755,6 +3091,7 @@ requires-dist = [
     { name = "spandrel", specifier = "==0.4.1" },
     { name = "spandrel-extra-arches", specifier = "==0.2.0" },
     { name = "starlette", specifier = "==1.10.0" },
+    { name = "svglib", specifier = "==2.5.0" },
     { name = "timm", specifier = "==1.0.14" },
     { name = "tokenizers", specifier = "==0.23.3" },
     { name = "tomesd", specifier = "==0.1.3" },
@@ -2827,6 +3164,21 @@ wheels = [
 ]
 
 [[package]]
+name = "shapely"
+version = "2.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f3/ab/924b6e202f796d270a3041a230151f7908db5ea48c74effe6f8023e9bd05/shapely-2.2.0.tar.gz", hash = "sha256:e8865e553d874a1ec4a032057ea81fca9def37b188cd8fb550af3b3480b3f88c", size = 380326, upload-time = "2026-10-07T09:18:01.001Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/02/96/5c48977168f32de067bfafce7f584dd04becf152152bf088636cc034828e/shapely-2.2.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:c36ccbff5c3374c349c370bfdac22c7676b268b4a707c98e9031f498965aa02d", size = 1584868, upload-time = "2026-10-07T09:16:15.795Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/87/6842e4c996914a47b6bfd3ef14a543e67e993f86a9ea5679c34efc9314ab/shapely-2.2.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:650a5f4d8a8e3c96982079d8c99b6ddbe6602bbd1e34c75c2b95dbc0d28ac997", size = 2300970, upload-time = "2026-10-07T09:16:20.191Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/2a/ab017941b2014f29b8fca233e3f5a75e5fe109a1f27d316ba85d95a515ff/shapely-2.2.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:dc5faa593948aa64d9afae48331b80f43f7aacc68425d99064a4d6772f53f1ad", size = 3391336, upload-time = "2026-10-07T09:16:24.226Z" },
+    { url = "https://files.pythonhosted.org/packages/f6/26/ba9192f0a72c830aa8cc1c61e207ada57cc54b7de81668b1836f575ee717/shapely-2.2.0-cp312-cp312-win_amd64.whl", hash = "sha256:90895df6542ae039fc6557dec6194e3509e883fbd6f5788e3c3e7a38fe46b257", size = 1791280, upload-time = "2026-10-07T09:16:27.94Z" },
+]
+
+[[package]]
 name = "shellingham"
 version = "1.5.4"
 source = { registry = "https://pypi.org/simple" }
@@ -2842,6 +3194,20 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/1f/ea/49c993d6dfdd7338c9b1000a0f36817ed7ec84577ae2e52f890d1a4ff909/smmap-5.0.3.tar.gz", hash = "sha256:4d9debb8b99007ae47165abc08670bd74cb74b5227dda7f643eccc4e9eb5642c", size = 22506, upload-time = "2026-03-09T03:43:26.1Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c1/d4/59e74daffcb57a07668852eeeb6035af9f32cbfd7a1d2511f17d2fe6a738/smmap-5.0.3-py3-none-any.whl", hash = "sha256:c106e05d5a61449cf6ba9a1e650227ecfb141590d2a98412103ff35d89fc7b2f", size = 24390, upload-time = "2026-03-09T03:43:24.361Z" },
+]
+
+[[package]]
+name = "sounddevice"
+version = "0.5.6"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cffi" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ec/db/0c890e2d9aab9ba284021efc02e1d3aebfecab1b611762d7434602209bcf/sounddevice-0.5.6.tar.gz", hash = "sha256:8ec9fbfde2e32f020b167e348f3ab3bac6625a5f15af524d790108ac7147a410", size = 1120094, upload-time = "2026-08-17T07:55:05.048Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/72/1f/62eef605172bddc1017508469a12f75bc7c4194ece35c734f822795f53b1/sounddevice-0.5.6-py3-none-any.whl", hash = "sha256:de099612311ad81e55d31ccbd83f43ea6bf4d87b48f9b6ea55a1fbcde0eee4e0", size = 32793, upload-time = "2026-08-17T07:54:57.507Z" },
+    { url = "https://files.pythonhosted.org/packages/b6/84/85e719d49cf98b2f406d9ac9c338892286c4448eb42ef0b2625ccf159616/sounddevice-0.5.6-py3-none-macosx_10_6_x86_64.macosx_10_6_universal2.whl", hash = "sha256:e3aef00ad8b1d1740eb66d9a7671eab88a4d2b8fa4ab33498d742e63b65c309c", size = 1009647, upload-time = "2026-08-17T07:54:58.814Z" },
+    { url = "https://files.pythonhosted.org/packages/8d/3e/cbc593c31a5f0d817b3fe97e64aa8461bd0f55cb07b67ce1b776296ae336/sounddevice-0.5.6-py3-none-win_amd64.whl", hash = "sha256:7f4162f514f007b0bf25a3ccfed3f1705bc2ec311888a90232729eec4f57a4f4", size = 1009630, upload-time = "2026-08-17T07:55:02.088Z" },
 ]
 
 [[package]]
@@ -2919,6 +3285,31 @@ wheels = [
 ]
 
 [[package]]
+name = "svg-path"
+version = "7.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/cd/4c/561a320906f9e4ccb7ed9ef18885e8a1afccc7813080a6dbd3e38bd16403/svg_path-7.1.tar.gz", hash = "sha256:1cd254c974dc96cbee3a0cfc6528356866356b712f241b4e9066043ab8703d9b", size = 24175, upload-time = "2026-07-07T18:29:52.268Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f6/a1/219769f90ba167b87b5bc4566bafddd2dba05ce55aa82430fe12aaa2b782/svg_path-7.1-py2.py3-none-any.whl", hash = "sha256:2c4afb1457da48ff3b3ef802aacf50fd0f23f99e82b77c6f60abc0f1ddb9c312", size = 18633, upload-time = "2026-07-07T18:29:50.856Z" },
+]
+
+[[package]]
+name = "svglib"
+version = "2.5.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "cssselect2" },
+    { name = "lxml" },
+    { name = "pillow" },
+    { name = "reportlab" },
+    { name = "tinycss2" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f5/7e/5ed26f713ec34bf59b19fefe9bfef9cd5038fe2d1c7fd97157c2f0f5a9b1/svglib-2.5.0.tar.gz", hash = "sha256:d7c908f6c942ba0b60f494939a80a6f5db35d28f73dffcfbc4ecabc58a2c6394", size = 1416450, upload-time = "2026-11-27T08:19:54.462Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/00/2d/8129b09b8f5790bc1f01696a8d34ebb5b2abfb47c2d37edd704aff4563ae/svglib-2.5.0-py3-none-any.whl", hash = "sha256:778a111c63100504c0b10381efdd999bf140cf96585c51714d407813ae1d54c5", size = 63624, upload-time = "2026-11-27T08:19:53.265Z" },
+]
+
+[[package]]
 name = "sympy"
 version = "1.14.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2928,6 +3319,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/83/d3/803453b36afefb7c2bb238361cd4ae6125a569b4db67cd9e79846ba2d68c/sympy-1.14.0.tar.gz", hash = "sha256:d3d3fe8df1e5a0b42f0e7bdf50541697dbe7d23746e894990c030e2b05e72517", size = 7793921, upload-time = "2025-04-27T18:05:01.611Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl", hash = "sha256:e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5", size = 6299353, upload-time = "2025-04-27T18:04:59.103Z" },
+]
+
+[[package]]
+name = "tabulate"
+version = "0.10.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/46/58/8c37dea7bbf769b20d58e7ace7e5edfe65b849442b00ffcdd56be88697c6/tabulate-0.10.0.tar.gz", hash = "sha256:e2cfde8f79420f6deeffdeda9aaec3b6bc5abce947655d17ac662b126e48a60d", size = 91754, upload-time = "2026-03-04T18:55:34.402Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/99/55/db07de81b5c630da5cbf5c7df646580ca26dfaefa593667fc6f2fe016d2e/tabulate-0.10.0-py3-none-any.whl", hash = "sha256:f0b0622e567335c8fabaaa659f1b33bcb6ddfe2e496071b743aa113f8774f2d3", size = 39814, upload-time = "2026-03-04T18:55:31.284Z" },
 ]
 
 [[package]]
@@ -2949,6 +3349,15 @@ source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/24/aa409bb20703acc70cf4d3bc620a55c789639c2995b2667fb44ae7236ec9/tcmlib-1.5.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:9d7c01cff35aae9bf5390b620680ebdf10a7d211c22d6488a27a029502e7d0aa", size = 2812669, upload-time = "2026-04-24T14:14:18.557Z" },
     { url = "https://files.pythonhosted.org/packages/67/6d/9095c93326d0f8a5469ab22480d02795f24c08f1e7f383c73316ff106347/tcmlib-1.5.0-py2.py3-none-win_amd64.whl", hash = "sha256:f7b62787214083d490b39d7650f1e477eeacc875e7f86799feb9aa1fd34460d4", size = 366719, upload-time = "2026-04-24T14:09:45.977Z" },
+]
+
+[[package]]
+name = "termcolor"
+version = "3.4.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/ec/5c/8e81131dd555c64be29dd764533d6ad6ea716416f0c8818bf11d2ab87516/termcolor-3.4.0.tar.gz", hash = "sha256:06089fbd67abe6b4b3547771a2119880ddec0da03b2649c4462d2b9a94b05af5", size = 21903, upload-time = "2026-12-06T09:26:45.834Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/af/8c/27924909b4745a90d931978b76d182b9fb3372e5b88dea6f0221e647ab7b/termcolor-3.4.0-py3-none-any.whl", hash = "sha256:eacb73868bc126e423bce347b91a8bbe437851dd2ac6adaf917bfcb087b44d76", size = 11620, upload-time = "2026-12-06T09:26:44.775Z" },
 ]
 
 [[package]]
@@ -2995,6 +3404,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/c7/54/0035186f45894533c155ffb5cdfbc7f1ac35af5ba258e88a63db586652f8/timm-1.0.14.tar.gz", hash = "sha256:00a7f2cc04ce3ed8f80476bbb7eea27eac8cf6f2d59b5e9aa9cdd375dd6550db", size = 2222786, upload-time = "2025-01-19T23:08:58.338Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a1/76/b8132f148890427715f9ab2776b71e9c3d736d6406ac80eeccb0948fe8a0/timm-1.0.14-py3-none-any.whl", hash = "sha256:16653695ff420cf4e87e384c8654f2ee6be2070bcb4a0e840b5c6764ee0547ec", size = 2354063, upload-time = "2025-01-19T23:08:56.263Z" },
+]
+
+[[package]]
+name = "tinycss2"
+version = "1.5.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "webencodings" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a3/ae/2ca4913e5c0f09781d75482874c3a95db9105462a92ddd303c7d285d3df2/tinycss2-1.5.1.tar.gz", hash = "sha256:d339d2b616ba90ccce58da8495a78f46e55d4d25f9fd71dfd526f07e7d53f957", size = 88195, upload-time = "2025-11-23T10:29:10.082Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/60/45/c7b5c3168458db837e8ceab06dc77824e18202679d0463f0e8f002143a97/tinycss2-1.5.1-py3-none-any.whl", hash = "sha256:3415ba0f5839c062696996998176c4a3751d18b7edaaeeb658c9ce21ec150661", size = 28404, upload-time = "2025-11-23T10:29:08.676Z" },
 ]
 
 [[package]]
@@ -3422,6 +3843,39 @@ torch = [
 ]
 
 [[package]]
+name = "trimesh"
+version = "5.2.5"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/fa/12/1169aba7b07f58af11dbb5b0dabb45336149d859c78cf42ad9fe71d694ca/trimesh-5.2.5.tar.gz", hash = "sha256:3be5998490fcaaae275b6b1e06bf7d46797f429f1781b7548ebf470072f586cc", size = 903905, upload-time = "2026-12-12T16:38:26.166Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ba/d3/d63f4c5f659f873ae726cfb98638f85264ab1c6f54c45e984dc5172e1129/trimesh-5.2.5-py3-none-any.whl", hash = "sha256:4e0bc8cfa393a2367d3a08a442f9f41e2de36537cb9f258ce7d7cba2d523f503", size = 758714, upload-time = "2026-12-12T16:38:24.245Z" },
+]
+
+[package.optional-dependencies]
+easy = [
+    { name = "charset-normalizer" },
+    { name = "colorlog" },
+    { name = "embreex" },
+    { name = "httpx" },
+    { name = "jsonschema" },
+    { name = "lxml" },
+    { name = "manifold3d" },
+    { name = "mapbox-earcut" },
+    { name = "networkx" },
+    { name = "pillow" },
+    { name = "pycollada" },
+    { name = "rtree" },
+    { name = "scipy" },
+    { name = "shapely" },
+    { name = "svg-path" },
+    { name = "vhacdx" },
+    { name = "xxhash" },
+]
+
+[[package]]
 name = "triton"
 version = "3.8.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3553,6 +4007,21 @@ wheels = [
 ]
 
 [[package]]
+name = "vhacdx"
+version = "0.1.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ca/ab/ed9d062635fb8e64558aa5484d8b4fd455a3764f50a092ca01e3c40e1ded/vhacdx-0.1.1.tar.gz", hash = "sha256:63f942bbc808dc3d96d0417c0c56022ae7538ea6a5fc5b44ae086f1652d70b6b", size = 58585, upload-time = "2026-10-23T15:41:59.331Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/56/38/c6ff16f4415738b615730a0619d2f8b2436e75de905f16559f6b86481f61/vhacdx-0.1.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:9b78be67be63091d29b0df1ad9717cabb9ca90ac5b5273ef1ee35df2a8e4271a", size = 217097, upload-time = "2026-10-23T15:40:37.712Z" },
+    { url = "https://files.pythonhosted.org/packages/07/5b/81c6231dc9e264b59c0a07399722f5b61b783d0665023f411cd00278b40c/vhacdx-0.1.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:f3ced0f795b774cb8b3569241a7107873a60c87806f994a909d579f8441f505c", size = 262003, upload-time = "2026-10-23T15:40:40.842Z" },
+    { url = "https://files.pythonhosted.org/packages/fb/95/7f46c6bba38deb514a1c3e9812e3f86df311dc2d86c12ba229b746eb0ef3/vhacdx-0.1.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:3abf39b9861be8b38a684894ee8bdf2f321da2a0853c7503774144201b91e9b0", size = 1298418, upload-time = "2026-10-23T15:40:44.026Z" },
+    { url = "https://files.pythonhosted.org/packages/71/41/a113ba68f3e9062b71c6d4d57b64fe01c640886049853ffc73e8048adb62/vhacdx-0.1.1-cp312-cp312-win_amd64.whl", hash = "sha256:cd739d17bdff4962dee4908ec0db493099dbba5479047795014e21781f9da8f2", size = 396852, upload-time = "2026-10-23T15:40:45.448Z" },
+]
+
+[[package]]
 name = "wcwidth"
 version = "0.9.6"
 source = { registry = "https://pypi.org/simple" }
@@ -3566,6 +4035,15 @@ wheels = [
 ]
 
 [[package]]
+name = "webencodings"
+version = "0.6.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/d5/a0/8fd707bcb776a7be556bad06a2ea5fb9bd519df78ef8e26f70ccf0f38bff/webencodings-0.6.1.tar.gz", hash = "sha256:565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910", size = 15001, upload-time = "2026-08-15T14:22:57.549Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/77/c6/040cbc72480d789a5f40d63fb484d3106554c4dfa2d2b70ad5022057750f/webencodings-0.6.1-py3-none-any.whl", hash = "sha256:7fab6269c8bf237c657876b52058ccb182e861518d1c695c1a9aaa8c1c105d5b", size = 8745, upload-time = "2026-08-15T14:22:56.31Z" },
+]
+
+[[package]]
 name = "wheel"
 version = "0.48.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3575,6 +4053,37 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/d0/20/50ed6bdf27dec98b568a8ae25dc599f35baa3d9709f9e83fd1edb56b9a90/wheel-0.48.0.tar.gz", hash = "sha256:94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322", size = 66471, upload-time = "2026-08-11T22:02:27.327Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/2e/29/69cfbb602cd91690c55d38ba9fe53e6a7e76a6fa647bf38f19c138d25449/wheel-0.48.0-py3-none-any.whl", hash = "sha256:3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab", size = 33320, upload-time = "2026-08-11T22:02:26.1Z" },
+]
+
+[[package]]
+name = "xxhash"
+version = "4.1.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c9/b5/3d11d3830ace56d67ea83136c24385c3b07da5a9bc62b73b0b94ac096da3/xxhash-4.1.0.tar.gz", hash = "sha256:c9b288e4c1f5dae54417bc8a05e6f6daf505783d916b4783f4dd2f2e7d5db486", size = 114122, upload-time = "2026-11-09T13:47:33.276Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fb/f8/80abe5afa45bea5f5a5c310d3084c7f3cf298e19a56f86046d3a3641beab/xxhash-4.1.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:163e47667ae6449ddbcb58aff4b9a32e937473cdca927fe74e0685919b226d88", size = 36867, upload-time = "2026-11-09T13:46:49.816Z" },
+    { url = "https://files.pythonhosted.org/packages/c8/6e/fafa2dad5450701c525c27c05f2d93228af263679959bf4ed552840f1d04/xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:34b86625dc36b54403b525e1d7b74a64343d9b65cee6e94872c6bd70722267ac", size = 472238, upload-time = "2026-11-09T13:46:55.414Z" },
+    { url = "https://files.pythonhosted.org/packages/d1/b9/a247c41dc8da68ed622c15e1cb215d0dba0c5028086a3ff56ddda7968f59/xxhash-4.1.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:603ff2f537328c225b1fb2e585c86bbc14eeecf9807434597a2c2beb7754d5d3", size = 454326, upload-time = "2026-11-09T13:46:52.158Z" },
+    { url = "https://files.pythonhosted.org/packages/25/81/628edafaf44feda1433563119da19bca5fab90590f82118b1affb85cdd76/xxhash-4.1.0-cp312-cp312-pyemscripten_2024_0_wasm32.whl", hash = "sha256:5a46ad49e39949f7036b59b63a76ecf699cbc883f68c709c215a409845e293c5", size = 21029, upload-time = "2026-11-09T13:46:54.183Z" },
+    { url = "https://files.pythonhosted.org/packages/4f/15/6b2b57633d88895fb36268445c2858fa7ad6b63df6ceed90dfcf22039b6f/xxhash-4.1.0-cp312-cp312-win_amd64.whl", hash = "sha256:0e687251ab499b3e6efaa0ed18e65a577d805ee59d7ac5347716489f6972b7ac", size = 48252, upload-time = "2026-11-09T13:46:58.187Z" },
+    { url = "https://files.pythonhosted.org/packages/1f/de/f52aaf9b0bd9a53c7b079c40c1c9a72a6a5f3dad2541113e7fdef922c4be/xxhash-4.1.0-graalpy312-graalpy250_312_native-macosx_11_0_arm64.whl", hash = "sha256:ca7b167cdf6b2c2729cbd2bd6c33e4c1c1ab799890345ce38117b31dcacfea3a", size = 34389, upload-time = "2026-11-09T13:49:02.357Z" },
+    { url = "https://files.pythonhosted.org/packages/88/33/f055ab55cfbdc35dbe75639ce24930513710376550a927bbd356ed01a7e9/xxhash-4.1.0-graalpy312-graalpy250_312_native-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:71e444112ff3207c51b5b499c1d61a75ebc4c08c6a763e0e250fe9565e05b62d", size = 45317, upload-time = "2026-11-09T13:49:05.86Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/08/8887894719c72a09bc3dec3ed1b60492c1c85f8980e849ed226d9248652d/xxhash-4.1.0-graalpy312-graalpy250_312_native-win_amd64.whl", hash = "sha256:7d36f8e580a333e204f0a8545d357ad2f92f15f2130da7ea321446aa0218b0d6", size = 48276, upload-time = "2026-11-09T13:47:24.797Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/a3/cb57b6c7d4ebd7553736dd88ef8b0dc2a82330f4eca57a11ba9250a5ca4f/xxhash-4.1.0-pp312-pypy312_pp80-macosx_11_0_arm64.whl", hash = "sha256:209ebf5566ae704a931782527a0143e7676d7fbc9a4df4ff91431730691aff0d", size = 34080, upload-time = "2026-11-09T13:49:06.325Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/aa/0dbefd42116b6bd2fc96cbcf7836ff6d4241b1fead407ced196a5cb9b7a8/xxhash-4.1.0-pp312-pypy312_pp80-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:149940775d6a279baed5d90f1166a6c549443a3d4e922b3d6ded8bc6f491aae1", size = 47870, upload-time = "2026-11-09T13:47:28.986Z" },
+    { url = "https://files.pythonhosted.org/packages/7b/85/97067532c82bee004bad078f5537a70de8ebc2b0f72e5e32ed489d033e31/xxhash-4.1.0-pp312-pypy312_pp80-win_amd64.whl", hash = "sha256:9917577060294726864d10ad8953f797e0c5b601ce0d95c82eaeba57df8ddae9", size = 95367, upload-time = "2026-11-09T13:47:31.937Z" },
+]
+
+[[package]]
+name = "yacs"
+version = "0.1.8"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pyyaml" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/44/3e/4a45cb0738da6565f134c01d82ba291c746551b5bc82e781ec876eb20909/yacs-0.1.8.tar.gz", hash = "sha256:efc4c732942b3103bea904ee89af98bcd27d01f0ac12d8d4d369f1e7a2914384", size = 11100, upload-time = "2020-08-10T16:37:47.755Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/38/4f/fe9a4d472aa867878ce3bb7efb16654c5d63672b86dc0e6e953a67018433/yacs-0.1.8-py3-none-any.whl", hash = "sha256:99f893e30497a4b66842821bac316386f7bd5c4f47ad35c9073ef089aa33af32", size = 14747, upload-time = "2020-08-10T16:37:46.4Z" },
 ]
 
 [[package]]

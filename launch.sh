@@ -83,7 +83,7 @@ if [[ "$backend" == rocm && -z "${HSA_OVERRIDE_GFX_VERSION:-}" ]]; then
     # RDNA1: RX 5000 series (gfx1010-gfx1012), experimental
     export HSA_OVERRIDE_GFX_VERSION=10.3.0
   elif grep -Eq '^90012$' <<<"$targets"; then
-    # Renoir APUs (gfx90c), experimental: needs 4 GB of VRAM and 10 GB of RAM, or --use-cpu all --no-half
+    # Renoir APUs (gfx90c), experimental: needs 4 GB of VRAM and 10 GB of RAM, or --always-cpu
     export HSA_OVERRIDE_GFX_VERSION=9.0.0
   fi
   [[ -n "${HSA_OVERRIDE_GFX_VERSION:-}" ]] &&
@@ -98,7 +98,7 @@ if [[ "$backend" == xpu ]]; then
 fi
 if [[ "$backend" == cpu ]]; then
   [[ " ${webui_args[*]} ${COMMANDLINE_ARGS:-} " == *" --skip-torch-cuda-test "* ]] || webui_args+=(--skip-torch-cuda-test)
-  [[ " ${webui_args[*]} ${COMMANDLINE_ARGS:-} " == *" --use-cpu "* ]] || webui_args+=(--use-cpu all)
+  [[ " ${webui_args[*]} ${COMMANDLINE_ARGS:-} " == *" --always-cpu "* ]] || webui_args+=(--always-cpu)
 fi
 if [[ "$backend" == macos ]]; then
   export PYTORCH_ENABLE_MPS_FALLBACK="${PYTORCH_ENABLE_MPS_FALLBACK:-1}"

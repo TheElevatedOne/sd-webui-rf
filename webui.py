@@ -161,6 +161,7 @@ def webui_worker():
             auth=gradio_auth_creds,
             inbrowser=auto_launch_browser,
             prevent_thread_lock=True,
+            quiet=True,  # Gradio's own lines include a "set share=True in launch()" hint that means nothing here
             allowed_paths=allowed_paths,
             footer_links=[],
             theme=shared.gradio_theme,
@@ -174,6 +175,7 @@ def webui_worker():
         app, local_url, share_url = shared.demo.launch(**launch_kwargs)
 
         startup_timer.record("gradio launch")
+        print(f"Running on local URL:  {local_url}" + (f", public URL: {share_url}" if share_url else ""))
 
         # gradio uses a very open CORS policy via app.user_middleware, which makes it possible for
         # an attacker to trick the user into opening a malicious HTML page, which makes a request to the

@@ -312,13 +312,11 @@ def run_checks():
     )
 
     # 10. CI workflows & pyproject.toml
-    warn_wf = read_text(".github/workflows/warns_merge_master.yml")
     test_wf = read_text(".github/workflows/run_tests.yaml")
     pyproject = read_text("pyproject.toml")
-    checks["CI workflows target main/Python 3.12 CPU suite and pyproject targets py311"] = (
-        "- main" in warn_wf
-        and "master" not in warn_wf
-        and '"3.12"' in test_wf
+    checks["CI runs the CPU suite with uv on Python 3.12 (.python-version) and pyproject targets py311"] = (
+        "uv sync --locked" in test_wf
+        and read_text(".python-version").strip() == "3.12"
         and "comfy_sync.py check" in test_wf
         and 'target-version = "py311"' in pyproject
     )
