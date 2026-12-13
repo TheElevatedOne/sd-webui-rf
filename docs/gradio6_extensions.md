@@ -51,6 +51,9 @@
 | CFG & Guidance | Working | `Mahiro CFG`, `RescaleCFG`, `APG & Guidance Limiter`, `DynamicThresholding`, `SLG`/`NAG`, and `Advanced Model Sampling`. |
 | Soft Inpainting | Working | Built-in inpaint blending controls. |
 | Seed Variance Enhancer | Working | Built-in seed variance accordion. |
+| Dynamic Prompts (`sd-dynamic-prompts`, this fork) | Not run yet | [sd-dynamic-prompts-reforge](https://github.com/Panchovix/sd-dynamic-prompts-reforge) `d09ac69` built in; `dynamicprompts` comes from `uv.lock`, wildcards live in `wildcards/` next to `models/`. |
+| CivitAI Browser+ (`sd-civitai-browser-plus`, this fork) | Not run yet | [BlafKing/sd-civitai-browser-plus](https://github.com/BlafKing/sd-civitai-browser-plus) (archived) ported to Gradio 6: `gr.update`, `js=`, hidden triggers kept in the DOM, lazy-tab setup, aria2 started with the first download and listening on localhost only, LoCon and upscalers saved where reForge loads them, settings in `user/civitai_browser/`. |
+| Ultimate SD Upscale (`ultimate-upscale`, this fork) | Not run yet | [Coyote-A/ultimate-upscale-for-automatic1111](https://github.com/Coyote-A/ultimate-upscale-for-automatic1111) `3d94542` for img2img, plus a txt2img accordion next to Hires. fix that redraws every image tile by tile. |
 
 ## Tested third-party upstream extensions
 

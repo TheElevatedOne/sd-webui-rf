@@ -18,6 +18,8 @@
 >   with each reload.
 > - **`--window`** – the web UI in its own window (Linux, GTK 3 + WebKit2GTK 4.1).
 > - **`SD_WEBUI_OUTPUT_DIR`** – where generated images go, without editing settings.
+> - **Built in:** Dynamic Prompts, CivitAI Browser+ and Ultimate SD Upscale (with a txt2img accordion). A copy of
+>   one of them in `extensions/` is skipped.
 
 [upstream]: https://github.com/Panchovix/stable-diffusion-webui-reForge
 
@@ -343,6 +345,9 @@ These are forks of A1111 and Forge Neo extensions updated to work on reForge and
 
 | Fork / Built-in | Original extension | What it covers |
 |---|---|---|
+| Built in (this fork): `extensions-builtin/sd-dynamic-prompts` | [sd-dynamic-prompts](https://github.com/adieyal/sd-dynamic-prompts) by adieyal, via [sd-dynamic-prompts-reforge](https://github.com/Panchovix/sd-dynamic-prompts-reforge) | Dynamic Prompts and the Wildcards Manager; wildcards go in `wildcards/` |
+| Built in (this fork): `extensions-builtin/sd-civitai-browser-plus` | [sd-civitai-browser-plus](https://github.com/BlafKing/sd-civitai-browser-plus) by BlafKing (archived) | Browse and download CivitAI models into the folders reForge reads, update model info and previews |
+| Built in (this fork): `extensions-builtin/ultimate-upscale` | [ultimate-upscale-for-automatic1111](https://github.com/Coyote-A/ultimate-upscale-for-automatic1111) by Coyote-A | Tiled img2img upscale, and a txt2img accordion that upscales each result like Hires. fix |
 | [ADetailer-reForge](https://github.com/Panchovix/ADetailer-reForge) | [ADetailer Neo](https://github.com/Haoming02/ADetailer-Neo) by Haoming02, a rewrite of [ADetailer](https://github.com/Bing-su/adetailer) by Bing-su | ADetailer Neo on reForge, with detector classes for every YOLO model and the API arguments of Bing-su's ADetailer. It also repaints Anima and MOSS Image through the native inpaint |
 | [sdwebui-nai-api-reforge](https://github.com/Panchovix/sdwebui-nai-api-reforge) | [sdwebui-nai-api](https://github.com/Metachs/sdwebui-nai-api) by Metachs | NovelAI generation through its API with the newer NovelAI models (V4 and V5), references that work on Gradio 6 and through the API, and the key kept out of `config.json` |
 | [sd-forge-couple-reforge](https://github.com/Panchovix/sd-forge-couple-reforge) | [sd-forge-couple](https://github.com/Haoming02/sd-forge-couple) by Haoming02 | Forge Couple on SD1.5 and SDXL as before, and on Anima and Krea2 through the native path (Basic, Mask, Advanced with Global Effect, hires fix, and Tile mode), updated for Gradio 6 |
