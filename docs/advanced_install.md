@@ -2,8 +2,29 @@
 
 What the launcher (`modules/launch_utils.py`) installs and how to change it. For the basic install, see the README.
 
+## uv and `.venv`
+
+`setup.sh` / `setup.bat` create `.venv` with uv (`uv sync --inexact`): Python 3.12 from `.python-version`, the packages
+pinned in `uv.lock` (generated from `pyproject.toml`, whose dependencies match `requirements_versions.txt`), and one
+PyTorch build from the dependency groups `cuda`, `cuda-legacy`, `rocm`, `xpu`, `macos` or `cpu`. The chosen build and
+a hash of `uv.lock` are kept in `.venv/.reforge-setup`; `launch.sh` / `launch.bat` run setup again when the hash
+differs, and `--inexact` keeps packages that extensions installed.
+
+In that venv torch is already installed, so `TORCH_COMMAND` and `TORCH_INDEX_URL` below only apply after
+`--reinstall-torch` or to a venv you made yourself. To change the build, run setup with another option
+(`./setup.sh --cuda-legacy`). `run_pip` (used by the launcher and by extension installers) runs `uv pip` with the
+installed torch, torchvision and `requirements_versions.txt` as constraints, and the PyTorch index of the installed
+build as an extra index; `SD_WEBUI_NO_UV=1` goes back to `python -m pip`.
+
+After the first start that passes it, the install check (requirements, GPU test, every extension's `install.py`) is
+skipped while Python, `uv.lock`, the requirement files, the venv's package set, the install options
+(`--xformers`, `--use-ipex`, ...) and each extension's revision and installer files stay the same. The fingerprint is
+in `tmp/prepare_environment.stamp`; `SD_WEBUI_FULL_PREPARE=1`, `--reinstall-torch` or `--update-all-extensions` run
+the full check.
+
 ## Python
 
+- `setup.sh` / `setup.bat` always use 3.12. The notes below are for a venv you make yourself.
 - 3.12 is recommended, 3.11 also works. Outside 3.11 to 3.14 the launcher prints a warning (it does not stop), `--skip-python-version-check` hides it.
 - On Linux, 3.13 and 3.14 also work, but numpy 1.26.4 (and pillow 10.4.0 on 3.14) have no wheels for them and are built from source, so you need gcc and the Python development headers. On 3.13 and 3.14 the launcher sets `CFLAGS=-Wno-error=incompatible-pointer-types` for that build.
 - 3.15 is not supported yet: numpy stays at 1.26.4 (scipy for 3.15 needs numpy 2).

@@ -77,49 +77,51 @@ def run_checks():
     )
 
     # 3. Shell launchers syntax & content
-    sh_scripts = ("webui.sh", "webui-user.sh", "webui-macos-env.sh")
+    sh_scripts = ("webui.sh", "webui-user.sh", "setup.sh", "launch.sh")
     syntax_ok = all(
         subprocess.run(["bash", "-n", os.path.join(ROOT, s)], cwd=ROOT).returncode == 0
         for s in sh_scripts
     )
     webui_sh = read_text("webui.sh")
+    launch_sh = read_text("launch.sh")
+    setup_sh = read_text("setup.sh")
     accel_false = subprocess.run(
         ["bash", "-c", 'ACCELERATE="False"; if [[ "${ACCELERATE}" == "True" ]]; then echo YES; else echo NO; fi'],
         capture_output=True,
         text=True,
     )
-    checks["shell launchers pass bash -n and webui.sh drops dead A1111/ROCm/Navi1/ACCELERATE bugs"] = (
+    checks["shell launchers pass bash -n, webui.sh hands over to launch.sh, setup.sh installs with uv"] = (
         syntax_ok
-        and "AUTOMATIC1111/stable-diffusion-webui.git" not in webui_sh
-        and "https://github.com/Panchovix/stable-diffusion-webui-reForge.git" in webui_sh
-        and "RX 5000 series GPUs python version" not in webui_sh
-        and "; pip install" not in webui_sh
-        and "rocm6.4" in webui_sh
-        and '[[ "${ACCELERATE}" == "True" ]]' in webui_sh
+        and 'launch.sh" "$@"' in webui_sh
+        and "AUTOMATIC1111/stable-diffusion-webui.git" not in launch_sh
+        and "pip install" not in launch_sh
+        and "uv sync --inexact" in setup_sh
+        and "/sys/class/kfd/kfd/topology/nodes" in launch_sh
+        and '[[ "${ACCELERATE:-}" == True' in launch_sh
+        and "tmp/restart" in launch_sh
         and accel_false.stdout.strip() == "NO"
     )
 
-    # 4. webui-macos-env.sh & webui-user.sh
-    macos_sh = read_text("webui-macos-env.sh")
+    # 4. macOS defaults (in launch.sh) & webui-user.sh
     user_sh = read_text("webui-user.sh")
-    checks["webui-macos-env.sh and webui-user.sh remove obsolete pins and flags"] = (
-        "--use-cpu interrogate" not in macos_sh
-        and "torch==2.1.0" not in macos_sh
-        and "torch==2.3.1" not in macos_sh
-        and "torch==2.4.0" not in macos_sh
-        and "stable-diffusion-webui-reForge" in user_sh
+    checks["launch.sh carries the macOS defaults and webui-user.sh drops obsolete pins and flags"] = (
+        not os.path.exists(os.path.join(ROOT, "webui-macos-env.sh"))
+        and "PYTORCH_ENABLE_MPS_FALLBACK" in launch_sh
+        and "--use-cpu interrogate" not in launch_sh
+        and "TORCH_COMMAND" not in user_sh
         and "K_DIFFUSION_PACKAGE" not in user_sh
         and "GFPGAN_PACKAGE" not in user_sh
     )
 
-    # 5. webui.bat fixes
+    # 5. Windows launchers
     webui_bat = read_text("webui.bat")
-    show_stderr_block = webui_bat.split("\n:show_stderr", 1)[1].split("\n:endofscript", 1)[0]
-    checks["webui.bat fixes ACCELERATE condition, %* forwarding, and show_stderr jump"] = (
-        'if /I "%ACCELERATE%" == "True" goto :accelerate' in webui_bat
-        and "%ACCELERATE% launch --num_cpu_threads_per_process=6 launch.py %*" in webui_bat
-        and "goto :show_stderr" not in show_stderr_block
-        and "goto :endofscript" in show_stderr_block
+    launch_bat = read_text("launch.bat")
+    checks["webui.bat hands over to launch.bat, which keeps ACCELERATE and the restart loop"] = (
+        'launch.bat" %*' in webui_bat
+        and 'if /i "%ACCELERATE%"=="True"' in launch_bat
+        and "accelerate.exe launch --num_cpu_threads_per_process=6 launch.py" in launch_bat
+        and "if exist tmp\\restart (" in launch_bat
+        and "uv sync --inexact" in read_text("setup.bat")
     )
 
     # 6. modules/launch_utils.py

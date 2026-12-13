@@ -36,7 +36,14 @@ def main():
 
     with launch_utils.startup_timer.subcategory("prepare environment"):
         if not args.skip_prepare_environment:
-            prepare_environment()
+            # the full check starts a second python that initialises the GPU and runs every extension's
+            # installer; skip it while nothing it depends on changed since the last start that passed it
+            if launch_utils.environment_unchanged():
+                launch_utils.clear_restart_marker()
+                print("Environment unchanged since the last start, skipping install checks (SD_WEBUI_FULL_PREPARE=1 runs them)")
+            else:
+                prepare_environment()
+                launch_utils.save_environment_signature()
 
     if args.test_server:
         configure_for_tests()
