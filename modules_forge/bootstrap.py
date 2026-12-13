@@ -268,7 +268,8 @@ def parse_comfy_args(argv_groups):
             argv += group
         else:
             logging.warning("comfy has no %s option, it is skipped", group[0])
-    print("reforge_comfy backend args:", " ".join(argv))
+    if argv:  # nothing to say when every backend option is at its default
+        print("reforge_comfy backend args:", " ".join(argv))
 
     saved = sys.argv
     comfy.options.enable_args_parsing()

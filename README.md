@@ -18,6 +18,8 @@
 >   with each reload.
 > - **`--window`** – the web UI in its own window (Linux, GTK 3 + WebKit2GTK 4.1).
 > - **`SD_WEBUI_OUTPUT_DIR`** – where generated images go, without editing settings.
+> - **Built in:** Dynamic Prompts, CivitAI Browser+ and Ultimate SD Upscale (with a txt2img accordion). A copy of
+>   one of them in `extensions/` is skipped.
 
 [upstream]: https://github.com/Panchovix/stable-diffusion-webui-reForge
 
@@ -343,6 +345,10 @@ These are forks of A1111 and Forge Neo extensions updated to work on reForge and
 
 | Fork / Built-in | Original extension | What it covers |
 |---|---|---|
+| Built in (this fork): `extensions-builtin/sd-dynamic-prompts` | [sd-dynamic-prompts](https://github.com/adieyal/sd-dynamic-prompts) by adieyal, via [sd-dynamic-prompts-reforge](https://github.com/Panchovix/sd-dynamic-prompts-reforge) | Dynamic Prompts and the Wildcards Manager; wildcards go in `wildcards/` |
+| Built in (this fork): `extensions-builtin/sd-civitai-browser-plus` | [sd-civitai-browser-plus](https://github.com/BlafKing/sd-civitai-browser-plus) by BlafKing (archived) | Browse and download CivitAI models into the folders reForge reads, update model info and previews |
+| Built in (this fork): `extensions-builtin/ultimate-upscale` | [ultimate-upscale-for-automatic1111](https://github.com/Coyote-A/ultimate-upscale-for-automatic1111) by Coyote-A | Tiled img2img upscale, and a txt2img accordion that upscales each result like Hires. fix |
+| [ADetailer-reForge](https://github.com/Panchovix/ADetailer-reForge) | [ADetailer Neo](https://github.com/Haoming02/ADetailer-Neo) by Haoming02, a rewrite of [ADetailer](https://github.com/Bing-su/adetailer) by Bing-su | ADetailer Neo on reForge, with detector classes for every YOLO model and the API arguments of Bing-su's ADetailer. It also repaints Anima and MOSS Image through the native inpaint |
 | [ADetailer-reForge](https://github.com/Panchovix/ADetailer-reForge) | [ADetailer Neo](https://github.com/Haoming02/ADetailer-Neo) by Haoming02, a rewrite of [ADetailer](https://github.com/Bing-su/adetailer) by Bing-su | ADetailer Neo on reForge, with detector classes for every YOLO model and the API arguments of Bing-su's ADetailer. It also repaints Anima and MOSS Image through the native inpaint. Supports sequential masks, optional color matching and checkpoint restoration between tabs. |
 | [sd-regional-boxes-reforge](https://github.com/Panchovix/sd-regional-boxes-reforge) | [Regional Boxes](https://github.com/eduardoabreu81/sd-regional-boxes-neo) | MOSS-Image layout prompts with Dynamic Prompts and marks on the first Qwen-Image 2.1 reference. |
 | [stable-diffusion-webui-daam-reforge](https://github.com/Panchovix/stable-diffusion-webui-daam-reforge) | [DAAM](https://github.com/FallenIncursio/stable-diffusion-webui-daam) | Attention heatmaps for Anima and MOSS-Image. Enable sample saving and use full-frame denoising. |

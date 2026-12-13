@@ -10,7 +10,7 @@ import re
 from modules import shared, errors, cache, scripts
 from modules.gitpython_hack import Repo
 from modules.paths_internal import extensions_dir, extensions_builtin_dir, script_path  # noqa: F401
-from modules_forge.config import always_disabled_extensions
+from modules_forge.config import always_disabled_extensions, integrated_extensions
 
 extensions: list[Extension] = []
 extension_paths: dict[str, Extension] = {}
@@ -434,6 +434,10 @@ def list_extensions():
         for extension_dirname in sorted(os.listdir(dirname)):
             path = os.path.join(dirname, extension_dirname)
             if not os.path.isdir(path):
+                continue
+
+            if dirname == extensions_dir and extension_dirname in integrated_extensions:
+                print(f'Skipping extensions/{extension_dirname}: it is built in as extensions-builtin/{integrated_extensions[extension_dirname]}')
                 continue
 
             canonical_name = extension_dirname

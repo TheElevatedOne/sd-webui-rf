@@ -19,7 +19,7 @@ from modules.paths_internal import script_path, extensions_dir, extensions_built
 from modules.timer import startup_timer
 from modules import logging_config
 from modules_forge import forge_version
-from modules_forge.config import always_disabled_extensions
+from modules_forge.config import always_disabled_extensions, integrated_extensions
 
 
 args, _ = cmd_args.parser.parse_known_args()
@@ -370,7 +370,7 @@ def list_extensions(settings_file):
     if disable_all_extensions != 'none' or args.disable_extra_extensions or args.disable_all_extensions or not os.path.isdir(extensions_dir):
         return []
 
-    return [x for x in os.listdir(extensions_dir) if x not in disabled_extensions and os.path.isdir(os.path.join(extensions_dir, x))]
+    return [x for x in os.listdir(extensions_dir) if x not in disabled_extensions and x not in integrated_extensions and os.path.isdir(os.path.join(extensions_dir, x))]
 
 
 def list_extensions_builtin(settings_file):

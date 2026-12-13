@@ -68,6 +68,13 @@ dependencies = [
     "tokenizers==0.23.3",
     # CLIP's setup.py imports pkg_resources (setuptools < 81, see build-constraint-dependencies)
     "clip @ https://github.com/openai/CLIP/archive/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6.zip",
+    # built-in sd-dynamic-prompts (extensions-builtin/sd-dynamic-prompts/pyproject.toml)
+    "dynamicprompts[attentiongrabber,magicprompt]==0.34.2",
+    "send2trash==2.2.0",
+    # built-in sd-civitai-browser-plus
+    "ZipUnicode==1.1.1",
+    "beautifulsoup4==4.15.0",
+    "pysocks==1.7.1",
     # old extensions run `python -m pip` themselves; run_pip uses uv
     "pip",
 ]
