@@ -65,7 +65,7 @@ anyio==4.16.0
 hf-gradio==0.4.1
 kernels==0.19.1
 tokenizers==0.23.3
-dynamicprompts[attentiongrabber,magicprompt]==0.34.2
+dynamicprompts==0.34.2  # extras (attentiongrabber, magicprompt) are in pyproject.toml: pip constraints cannot have extras
 send2trash==2.2.0
 ZipUnicode==1.1.1
 beautifulsoup4==4.15.0
