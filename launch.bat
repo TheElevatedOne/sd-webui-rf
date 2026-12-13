@@ -56,7 +56,7 @@ if "!INSTALLED!"=="cpu" (
 )
 
 :: Keep the window open when started by double-click, so errors stay readable.
-echo %cmdcmdline% | findstr /i /c:"%~nx0" /c:"webui-user.bat" /c:"webui.bat" >nul && set DOUBLE_CLICK=1
+echo %cmdcmdline% | findstr /i /c:"%~nx0" /c:"webui-user.bat" >nul && set DOUBLE_CLICK=1
 set SD_WEBUI_RESTART=tmp/restart
 if exist tmp\restart del tmp\restart
 :launch

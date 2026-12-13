@@ -107,7 +107,7 @@ launch.bat
 
 `./launch.sh` (or `launch.bat`) takes every webui option, for example `./launch.sh --listen --api` or
 `./launch.sh --window`. Options you always want go in `COMMANDLINE_ARGS` in `webui-user.sh` / `webui-user.bat`,
-which the launcher reads on every start. `webui.sh` and `webui.bat` are kept for old shortcuts and call the launcher.
+which the launcher reads on every start.
 
 | Variable                    | Effect                                                                    |
 | --------------------------- | ------------------------------------------------------------------------- |
