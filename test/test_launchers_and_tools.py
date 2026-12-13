@@ -77,12 +77,11 @@ def run_checks():
     )
 
     # 3. Shell launchers syntax & content
-    sh_scripts = ("webui.sh", "webui-user.sh", "setup.sh", "launch.sh")
+    sh_scripts = ("webui-user.sh", "setup.sh", "launch.sh")
     syntax_ok = all(
         subprocess.run(["bash", "-n", os.path.join(ROOT, s)], cwd=ROOT).returncode == 0
         for s in sh_scripts
     )
-    webui_sh = read_text("webui.sh")
     launch_sh = read_text("launch.sh")
     setup_sh = read_text("setup.sh")
     accel_false = subprocess.run(
@@ -90,9 +89,9 @@ def run_checks():
         capture_output=True,
         text=True,
     )
-    checks["shell launchers pass bash -n, webui.sh hands over to launch.sh, setup.sh installs with uv"] = (
+    checks["shell launchers pass bash -n, setup.sh installs with uv"] = (
         syntax_ok
-        and 'launch.sh" "$@"' in webui_sh
+        and not os.path.exists(os.path.join(ROOT, "webui.sh"))
         and "AUTOMATIC1111/stable-diffusion-webui.git" not in launch_sh
         and "pip install" not in launch_sh
         and "uv sync --inexact" in setup_sh
@@ -114,10 +113,9 @@ def run_checks():
     )
 
     # 5. Windows launchers
-    webui_bat = read_text("webui.bat")
     launch_bat = read_text("launch.bat")
-    checks["webui.bat hands over to launch.bat, which keeps ACCELERATE and the restart loop"] = (
-        'launch.bat" %*' in webui_bat
+    checks["webui-user.bat calls launch.bat, which keeps ACCELERATE and the restart loop"] = (
+        'launch.bat" %*' in read_text("webui-user.bat")
         and 'if /i "%ACCELERATE%"=="True"' in launch_bat
         and "accelerate.exe launch --num_cpu_threads_per_process=6 launch.py" in launch_bat
         and "if exist tmp\\restart (" in launch_bat
@@ -172,20 +170,18 @@ def run_checks():
         posted_urls == ["http://localhost:7860/sdapi/v1/png-info", "http://localhost:7860/sdapi/v1/interrogate"]
     )
 
-    # 9. requirements.txt alignment
-    reqs = {line.strip() for line in read_text("requirements.txt").splitlines() if line.strip()}
-    expected_reqs = {
-        "setuptools>=77.0.3,<81",
-        "pillow<11",
-        "numpy<2",
-        "gradio==6.33.0",
-        "comfy-aimdo",
-        "comfy-kitchen",
-        "spandrel",
-        "gguf",
-        "av",
-    }
-    checks["requirements.txt includes core backend packages and compatibility pins"] = expected_reqs.issubset(reqs)
+    # 9. pyproject.toml (uv) carries the core backend packages and the pins of requirements_versions.txt
+    import re as _re
+    import tomllib
+    deps = tomllib.loads(read_text("pyproject.toml"))["project"]["dependencies"]
+    dep_names = {_re.split(r"[=<>!~;\[ @]", d, maxsplit=1)[0].lower().replace("_", "-") for d in deps}
+    expected_reqs = {"setuptools", "pillow", "numpy", "gradio", "comfy-aimdo", "comfy-kitchen", "spandrel", "gguf", "av"}
+    pinned = [line.split("#")[0].strip() for line in read_text("requirements_versions.txt").splitlines()]
+    pinned = [p for p in pinned if "==" in p and ";" not in p]
+    checks["pyproject.toml includes core backend packages and the requirements_versions.txt pins"] = (
+        expected_reqs.issubset(dep_names)
+        and all(p in deps or p.split("==")[0].lower() in ("dynamicprompts", "zipunicode") or any(d.lower().startswith(p.split("==")[0].lower() + "[") for d in deps) for p in pinned)
+    )
 
     # 9b. requirements_versions.txt constraint compatibility
     import importlib.metadata

@@ -12,7 +12,7 @@ def is_restartable() -> bool:
 
 
 def restart_program() -> None:
-    """creates file tmp/restart and immediately stops the process, which webui.bat/webui.sh interpret as a command to start webui again"""
+    """creates file tmp/restart and immediately stops the process, which launch.sh/launch.bat interpret as a command to start webui again"""
 
     tmpdir = Path(script_path) / "tmp"
     tmpdir.mkdir(parents=True, exist_ok=True)

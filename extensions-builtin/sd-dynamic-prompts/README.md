@@ -9,7 +9,7 @@ Looking for ComfyUI nodes? Find them [here](https://github.com/adieyal/comfyui-d
 <p align="center">
     <a href="docs/SYNTAX.md"><img src="https://raw.githubusercontent.com/adieyal/sd-dynamic-prompts/main/images/icon-syntax.png" valign="middle" style="height:60px;margin-right:10px"/></a>
     <a href="docs/tutorial.md"><img src="https://raw.githubusercontent.com/adieyal/sd-dynamic-prompts/main/images/icon-tutorial.png" valign="middle" style="height:60px;margin-right:10px"/></a>
-    <a href="docs/CHANGELOG.md"><img src="https://raw.githubusercontent.com/adieyal/sd-dynamic-prompts/main/images/icon-changelog.png" valign="middle" style="height:60px"/></a>
+    <a href="https://github.com/adieyal/sd-dynamic-prompts/blob/main/docs/CHANGELOG.md"><img src="https://raw.githubusercontent.com/adieyal/sd-dynamic-prompts/main/images/icon-changelog.png" valign="middle" style="height:60px"/></a>
 </p>
 
 <img src="https://raw.githubusercontent.com/adieyal/sd-dynamic-prompts/main/images/extension.png"/>
