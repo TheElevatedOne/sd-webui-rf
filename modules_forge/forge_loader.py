@@ -1,5 +1,6 @@
 import torch
 import contextlib
+import logging
 import functools
 import math
 import os
@@ -21,6 +22,9 @@ from comfy.quant_ops import QUANT_ALGOS
 
 from modules_forge.args_parser import args
 
+# the text encoder swap steps (which TE, replace, global state) are details: SD_WEBUI_LOG_LEVEL=DEBUG shows them
+_te_log = logging.getLogger("reforge.text_encoder")
+
 
 def maybe_override_text_encoder(forge_objects, checkpoint_info, family=None):
     if forge_objects is not None:
@@ -39,7 +43,7 @@ def maybe_override_text_encoder(forge_objects, checkpoint_info, family=None):
         # If CLIP is None (was skipped during loading), we must load a separate TE
         if forge_objects.clip is None:
             should_use_separate_te = True
-            print("No checkpoint CLIP loaded - must use separate text encoder")
+            _te_log.debug("No checkpoint CLIP loaded - must use separate text encoder")
             if text_encoder_option == 'None':
                 raise RuntimeError("Cannot use 'None' text encoder option when checkpoint CLIP was not loaded")
         else:
@@ -75,7 +79,7 @@ def maybe_override_text_encoder(forge_objects, checkpoint_info, family=None):
                     # Check if the selected TE is the same as the checkpoint
                     if checkpoint_info and not getattr(matching_te.te_info, 'filenames', None) and matching_te.te_info.model_name == checkpoint_info.model_name:
                         # Same model - use checkpoint's built-in TE
-                        print(f"Selected text encoder matches checkpoint model - using checkpoint's built-in text encoder")
+                        _te_log.debug(f"Selected text encoder matches checkpoint model - using checkpoint's built-in text encoder")
                         return forge_objects
                     else:
                         # Different model - use separate TE
@@ -115,7 +119,7 @@ def maybe_override_text_encoder(forge_objects, checkpoint_info, family=None):
         original_clip = forge_objects.clip
         
         # Load the separate text encoder
-        print(f"Loading separate text encoder: {selected_option.label}")
+        _te_log.debug(f"Loading separate text encoder: {selected_option.label}")
         try:
             separate_te = selected_option.create_text_encoder(family) if family is not None else selected_option.create_text_encoder()
             separate_te.option = selected_option  # Add option reference
@@ -177,7 +181,7 @@ def maybe_override_text_encoder(forge_objects, checkpoint_info, family=None):
         
         # Replace the CLIP in forge_objects
         if separate_te.clip_model is not None:
-            print(f"Replacing text encoder with: {selected_option.label}")
+            _te_log.debug(f"Replacing text encoder with: {selected_option.label}")
             forge_objects.clip = separate_te.clip_model
             # Mark that we've loaded a separate TE to avoid double-loading later
             forge_objects._separate_te_loaded = True
@@ -186,11 +190,11 @@ def maybe_override_text_encoder(forge_objects, checkpoint_info, family=None):
             from modules import sd_text_encoder
             sd_text_encoder.current_text_encoder_option = selected_option
             sd_text_encoder.current_text_encoder = separate_te
-            print(f"Updated global TE state to: {selected_option.label}")
+            _te_log.debug(f"Updated global TE state to: {selected_option.label}")
             
             # Properly unload the original CLIP model to free VRAM (only if it exists)
             if original_clip is not None and original_clip != separate_te.clip_model:
-                print("Unloading original text encoder to free VRAM")
+                _te_log.debug("Unloading original text encoder to free VRAM")
 
                 # Unload model from VRAM/dynamic pins cleanly via forge_memory
                 orig_patcher = getattr(original_clip, 'patcher', None)
@@ -937,13 +941,13 @@ def load_model_for_a1111(timer, checkpoint_info=None, state_dict=None, metadata=
             matching_options = [x for x in sd_text_encoder.text_encoder_options if x.model_name == model_name]
             if matching_options:
                 should_skip_clip = True
-                print(f"Skipping checkpoint CLIP loading - will use separate TE: {matching_options[0].label}")
+                _te_log.debug(f"Skipping checkpoint CLIP loading - will use separate TE: {matching_options[0].label}")
         # If explicitly set to use a separate TE, also skip
         elif text_encoder_option != 'None' and text_encoder_option != 'Automatic':
             separate_option = sd_text_encoder.get_text_encoder_option(text_encoder_option)
             if separate_option and family_ui.text_encoder_fits(separate_option):
                 should_skip_clip = True
-                print(f"Skipping checkpoint CLIP loading - will use separate TE: {text_encoder_option}")
+                _te_log.debug(f"Skipping checkpoint CLIP loading - will use separate TE: {text_encoder_option}")
     except Exception as e:
         print(f"Warning: Error checking text encoder options: {e}")
         should_skip_clip = False

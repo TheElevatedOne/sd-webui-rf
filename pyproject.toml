@@ -75,6 +75,14 @@ dependencies = [
     "ZipUnicode==1.1.1",
     "beautifulsoup4==4.15.0",
     "pysocks==1.7.1",
+    # built-in forge_legacy_preprocessors (its install.py installed them on the first start)
+    "fvcore==0.1.5.post20221221",
+    "mediapipe==1.4.0",
+    "onnxruntime==1.26.0",
+    "svglib==2.5.0",
+    "handrefinerportable @ https://github.com/huchenlei/HandRefinerPortable/releases/download/v1.0.1/handrefinerportable-2024.2.12.0-py2.py3-none-any.whl",
+    "depth_anything @ https://github.com/huchenlei/Depth-Anything/releases/download/v1.0.0/depth_anything-2024.1.22.0-py2.py3-none-any.whl",
+    "depth_anything_v2 @ https://github.com/MackinationsAi/UDAV2-ControlNet/releases/download/v1.0.0/depth_anything_v2-2024.7.1.0-py2.py3-none-any.whl",
     # old extensions run `python -m pip` themselves; run_pip uses uv
     "pip",
 ]

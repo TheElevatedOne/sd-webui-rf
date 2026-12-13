@@ -104,10 +104,11 @@ def runner_checks(checks, demo):
     checks["ControlNet: the txt2img and img2img units register their callbacks as before"] = len(classic) == 2 * unit_count and all(g.callbacks_registered for g in classic)
 
     runners = {tab: getattr(scripts, f"scripts_{tab}") for tab in scripts.MEDIA_TABS}
-    titles = {tab: sorted(x.title() for x in runner.scripts) for tab, runner in runners.items()}
+    titles = {tab: sorted(x.title() for x in runner.scripts if not x.title().startswith("Dynamic Prompts v")) for tab, runner in runners.items()}
+    dynamic_prompts_in = {tab for tab, runner in runners.items() if any(x.title().startswith("Dynamic Prompts v") for x in runner.scripts)}
     checks["runners: the built-in scripts of the media tabs mark themselves with media_tabs, the table is for extensions"] = (
         all(x.media_tabs is not None for runner in runners.values() for x in runner.scripts) and set(scripts.MEDIA_SCRIPTS) == {"dynamic prompts v*"})
-    checks["runners: scripts_video and scripts_audio take only the scripts of their tab"] = titles == {
+    checks["runners: scripts_video and scripts_audio take only the scripts of their tab, and the built-in Dynamic Prompts"] = dynamic_prompts_in == set(scripts.MEDIA_TABS) and titles == {
         "video": ["Comments", "ControlNet", "Extra options", "Family", "Sampler", "Seed"], "audio": ["Comments", "Extra options", "Family", "Sampler", "Seed"]}
     checks["runners: the scripts of a media tab are txt2img-like with the tab as tabname"] = all(
         x.tabname == tab and x.is_txt2img and not x.is_img2img for tab, runner in runners.items() for x in runner.scripts)

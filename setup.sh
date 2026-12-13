@@ -109,7 +109,7 @@ elif hasattr(torch, "xpu") and torch.xpu.is_available():
 elif torch.backends.mps.is_available():
     print(f"  torch {torch.__version__}, Apple MPS")
 else:
-    print(f"  torch {torch.__version__}: no GPU found, start with --skip-torch-cuda-test --use-cpu all to run on the CPU")
+    print(f"  torch {torch.__version__}: no GPU found, start with --skip-torch-cuda-test --always-cpu to run on the CPU")
 EOF
 
 lock_hash() {

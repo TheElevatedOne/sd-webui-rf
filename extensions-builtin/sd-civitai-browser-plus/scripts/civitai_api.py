@@ -416,7 +416,7 @@ def initial_model_page(content_type=None, sort_type=None, period_type=None, use_
             gr.update(value=HTML), # HTML Tiles
             gr.update(interactive=hasPrev), # Prev Page Button
             gr.update(interactive=hasNext), # Next Page Button
-            gr.update(value=current_page, maximum=max_page), # Page Slider
+            gr.update(value=current_page, maximum=max(max_page, 2), interactive=max_page > 1), # Page Slider (Gradio 6 refuses maximum == minimum)
             gr.update(interactive=False), # Save Tags
             gr.update(interactive=False), # Save Images
             gr.update(interactive=False, visible=False if gl.isDownloading else True), # Download Button
@@ -472,7 +472,7 @@ def next_model_page(content_type, sort_type, period_type, use_search_term, searc
             gr.update(value=HTML), # HTML Tiles
             gr.update(interactive=hasPrev), # Prev Page Button
             gr.update(interactive=hasNext), # Next Page Button
-            gr.update(value=next_page, maximum=max_page), # Current Page
+            gr.update(value=next_page, maximum=max(max_page, 2), interactive=max_page > 1), # Current Page (Gradio 6 refuses maximum == minimum)
             gr.update(interactive=False), # Save Tags
             gr.update(interactive=False), # Save Images
             gr.update(interactive=False, visible=False if gl.isDownloading else True), # Download Button

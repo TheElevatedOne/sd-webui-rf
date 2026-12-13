@@ -67,7 +67,8 @@ def commit_hash():
 @lru_cache()
 def git_tag_a1111():
     try:
-        return subprocess.check_output([git, "-C", script_path, "describe", "--tags"], shell=False, encoding='utf8').strip()
+        # stderr: a clone without tags made git print "fatal: No names found" on every start
+        return subprocess.check_output([git, "-C", script_path, "describe", "--tags"], shell=False, encoding='utf8', stderr=subprocess.DEVNULL).strip()
     except Exception:
         try:
 

@@ -264,9 +264,9 @@ def run_checks():
         and run_translate("--dont-upcast-attention") == ([["--dont-upcast-attention"], ["--disable-xformers"]], [])
     )
 
-    # 7. webui-macos-env.sh, shared_options enable_console_prompts, ScuNET & SwinIR
-    with open(os.path.join(ROOT, "webui-macos-env.sh"), encoding="utf-8") as f:
-        macos_env = f.read()
+    # 7. macOS defaults (launch.sh, which replaced webui-macos-env.sh), shared_options enable_console_prompts, ScuNET & SwinIR
+    with open(os.path.join(ROOT, "launch.sh"), encoding="utf-8") as f:
+        macos_env = f.read().split('if [[ "$backend" == macos ]]; then', 1)[1].split("\nfi", 1)[0]
     scunet_mod = load_module("test_scunet_cli", "extensions-builtin", "ScuNET", "scripts", "scunet_model.py")
     swinir_mod = load_module("test_swinir_cli", "extensions-builtin", "SwinIR", "scripts", "swinir_model.py")
 
