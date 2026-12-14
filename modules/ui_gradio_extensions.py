@@ -2,7 +2,7 @@ import os
 import gradio as gr
 from gradio.routes import API_PREFIX
 
-from modules import localization, shared, scripts, util
+from modules import appearance, localization, shared, scripts, util
 from modules.paths import script_path, data_path
 
 
@@ -13,12 +13,17 @@ def webpath(fn):
     return f'{_FILE_PREFIX}{util.truncate_path(fn)}?{os.path.getmtime(fn)}'
 
 
+# replaced on every page load, so a page opened after Apply settings starts with the new appearance
+APPEARANCE_MARKER = '<!-- reforge-appearance -->'
+
+
 def javascript_html():
     # Ensure localization is in `window` before scripts
     head = f'<script type="text/javascript">{localization.localization_js(shared.opts.localization)}</script>\n'
 
     script_js = os.path.join(script_path, "script.js")
     head += f'<script type="text/javascript" src="{webpath(script_js)}"></script>\n'
+    head += APPEARANCE_MARKER
 
     for script in scripts.list_scripts("javascript", ".js"):
         head += f'<script type="text/javascript" src="{webpath(script.path)}"></script>\n'
@@ -87,7 +92,8 @@ def reload_javascript():
     def template_response(*args, **kwargs):
         args, kwargs = _rewrite_share_template_args(args, kwargs)
         res = shared.GradioTemplateResponseOriginal(*args, **kwargs)
-        res.body = res.body.replace(b'</head>', f'{js}<meta name="referrer" content="no-referrer"/></head>'.encode("utf8"))
+        page_js = js.replace(APPEARANCE_MARKER, appearance.head_html(shared.opts))
+        res.body = res.body.replace(b'</head>', f'{page_js}<meta name="referrer" content="no-referrer"/></head>'.encode("utf8"))
         res.body = res.body.replace(b'</body>', f'{css}</body>'.encode("utf8"))
         res.init_headers()
         res.headers["content-length"] = str(len(res.body))
