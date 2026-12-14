@@ -546,7 +546,7 @@ def prepare_environment():
     requirements_file = os.environ.get('REQS_FILE', "requirements_versions.txt")
     requirements_file_for_npu = os.environ.get('REQS_FILE_FOR_NPU', "requirements_npu.txt")
 
-    xformers_package = os.environ.get('XFORMERS_PACKAGE', '--index-url https://download.pytorch.org/whl/cu134 xformers==0.0.36 mslk==1.4.0')
+    xformers_package = os.environ.get('XFORMERS_PACKAGE')
     clip_package = os.environ.get('CLIP_PACKAGE', "https://github.com/openai/CLIP/archive/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6.zip")
     openclip_package = os.environ.get('OPENCLIP_PACKAGE', "open-clip-torch==2.30.0")
 
@@ -609,12 +609,18 @@ def prepare_environment():
         startup_timer.record("install open_clip")
 
     if (not is_installed("xformers") or args.reinstall_xformers) and args.xformers:
+        # uv.lock has xformers for the cuda and rocm builds; this installs it into a venv made another way
         try:
             torch_version = importlib.metadata.version("torch")
         except Exception:
-            torch_version = None
-        if 'XFORMERS_PACKAGE' not in os.environ and not (torch_version or "").startswith("2.15."):
-            print(f"Skipping xformers: the default package needs torch 2.15, installed torch is {torch_version}. Set XFORMERS_PACKAGE to install a matching build.")
+            torch_version = ""
+        if xformers_package is None:
+            if torch_version.startswith("2.15.") and "+cu13" in torch_version:
+                xformers_package = "--index-url https://download.pytorch.org/whl/cu134 xformers==0.0.36 mslk==1.4.0"
+            elif "+rocm7.2" in torch_version:
+                xformers_package = "--index-url https://download.pytorch.org/whl/rocm7.2 xformers==0.0.36 mslk==1.3.0"
+        if xformers_package is None:
+            print(f"Skipping xformers: there is no build of it for torch {torch_version or '(not installed)'}. Set XFORMERS_PACKAGE to install a matching build.")
         else:
             run_pip(f"install -U -I --no-deps {xformers_package}", "xformers")
             startup_timer.record("install xformers")

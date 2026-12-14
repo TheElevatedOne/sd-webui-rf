@@ -93,6 +93,9 @@ dependencies = [
 cuda = [
     "torch==2.15.0; sys_platform != 'darwin'",
     "torchvision==0.29.2; sys_platform != 'darwin'",
+    # used only with --xformers; xformers is pure Python, its kernels come from mslk built for this torch
+    "xformers==0.0.36; sys_platform != 'darwin'",
+    "mslk==1.4.0; sys_platform != 'darwin'",
 ]
 # NVIDIA Maxwell / Pascal / Volta: CUDA 13 has no kernels for them, 2.14.1 + CUDA 12.6 is the last build
 cuda-legacy = [
@@ -104,6 +107,10 @@ rocm = [
     "torch==2.14.1; sys_platform == 'linux'",
     "torchvision==0.29.1; sys_platform == 'linux'",
     "triton-rocm; sys_platform == 'linux'",
+    # used only with --xformers. There is no mslk for torch 2.14 on ROCm and its native kernels are gfx942 only,
+    # so it runs python-only (MSLK_PYTHON_ONLY=1, set at startup): xformers' Triton kernels, which work on RDNA too
+    "xformers==0.0.36; sys_platform == 'linux'",
+    "mslk==1.3.0; sys_platform == 'linux'",
 ]
 # Intel Arc / Core Ultra
 xpu = [
@@ -155,6 +162,10 @@ torchvision = [
     { index = "pytorch-xpu", group = "xpu" },
 ]
 triton-rocm = { index = "pytorch-rocm", group = "rocm" }
+mslk = [
+    { index = "pytorch-cu134", group = "cuda" },
+    { index = "pytorch-rocm", group = "rocm" },
+]
 triton-xpu = { index = "pytorch-xpu", group = "xpu" }
 
 [[tool.uv.index]]

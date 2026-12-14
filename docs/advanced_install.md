@@ -49,7 +49,11 @@ The launcher installs torch only when torch or torchvision are missing, or with 
 
 ## xformers
 
-The launcher installs xformers only with `--xformers` (`--reinstall-xformers` installs it again). The default package is `xformers==0.0.36 mslk==1.4.0` from the cu134 index, installed with `--no-deps`, and it needs torch 2.15. With any other installed torch it is skipped with a message, unless `XFORMERS_PACKAGE` is set. Without `--xformers` (or `--force-enable-xformers`, which uses an installed xformers without installing it) the backend runs with xformers disabled.
+`--xformers` turns xformers on; without it (or `--force-enable-xformers`) the backend runs with xformers disabled. xformers is in `uv.lock` for the `cuda` build (xformers 0.0.36 with mslk 1.4.0 from the cu134 index) and the `rocm` build (mslk 1.3.0 from the rocm7.2 index), so `setup.sh` installs it with the rest. In a venv made another way, `--xformers` installs the build that matches the installed torch, and skips it with a message for other builds (CUDA 12.6, XPU, CPU, macOS) unless `XFORMERS_PACKAGE` names one. `--reinstall-xformers` installs it again.
+
+- xformers is pure Python. Its kernels come from mslk, which is built for one torch version. On ROCm there is no mslk for torch 2.14 and its native kernels are for gfx942 (MI300) only, so reForge sets `MSLK_PYTHON_ONLY=1` and xformers runs its Triton kernel, which works on RDNA GPUs too.
+- That Triton kernel takes head sizes 16, 32, 64, 128, 256 and 512. Attention with another head size (SD 1.5 uses 40, 80 and 160) runs the attention reForge would use without xformers, with an info line once per head size.
+- Measured on an RX 6700 XT (gfx1031, ROCm 7.2, fp16): pytorch attention is about twice as fast as xformers at SDXL and Flux sizes (19 against 33 ms for SDXL's 4096 tokens), and xformers is faster than sub-quadratic attention, the backend's default on this GPU. SD 1.5 at 512x512 takes 2.95 s with `--xformers` (all its layers fall back) and with the default, and 3.77 s with `--attention-pytorch`.
 
 ## Another torch build (CUDA 11, older drivers)
 

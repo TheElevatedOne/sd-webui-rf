@@ -378,6 +378,11 @@ def initialize():
 
     import torch
 
+    if torch.version.hip:
+        # mslk (xformers' kernels) has no native build for this torch on ROCm, and its native kernels are gfx942 only:
+        # skip loading it, which fails with an error, so xformers runs its Triton kernels
+        os.environ.setdefault("MSLK_PYTHON_ONLY", "1")
+
     cpu_wheel = torch.version.cuda is None and torch.version.hip is None and getattr(torch.version, "xpu", None) is None and not torch.backends.mps.is_available()
     cpu_mode = bool(args.always_cpu or cpu_wheel)
     startup_primary_idx = None
@@ -420,6 +425,14 @@ def initialize():
     ldm_patched_alias.install()
 
     import comfy.model_management as model_management
+    # before forge_memory: it imports comfy.model_patcher and with it comfy.ldm.modules.attention, which picks its
+    # attention when imported, so xformers enabled later was never used
+    enable_mslk_xformers(args, model_management)
+    if model_management.xformers_enabled():
+        import comfy.ldm.modules.attention as comfy_attention
+        from modules_forge import attention_kernel
+        fallback = comfy_attention.attention_pytorch if model_management.pytorch_attention_enabled() else comfy_attention.attention_sub_quad
+        attention_kernel.guard_xformers_shapes(comfy_attention, fallback)
     from modules_forge import forge_memory, multigpu
     if not cpu_mode:
         if startup_primary_idx is not None:
@@ -431,7 +444,6 @@ def initialize():
     else:
         multigpu.set_startup_primary_device(model_management.get_torch_device())
     forge_memory.install_cleanup_models_gc(model_management)
-    enable_mslk_xformers(args, model_management)
     dynamic_vram = enable_dynamic_vram(comfy.cli_args.args, model_management, console_log_level(args))
     import comfy.ldm.modules.attention as attention
 
