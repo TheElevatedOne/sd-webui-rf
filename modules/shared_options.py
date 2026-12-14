@@ -1,7 +1,7 @@
 import os
 import gradio as gr
 
-from modules import localization, ui_components, shared_items, shared, interrogate, shared_gradio_themes, util, sd_emphasis
+from modules import localization, ui_components, shared_items, shared, interrogate, shared_gradio_themes, util, sd_emphasis, appearance
 from modules.paths_internal import models_path, script_path, data_path, sd_configs_path, sd_default_config, sd_model_file, default_sd_model_file, extensions_dir, extensions_builtin_dir, default_output_dir  # noqa: F401
 from modules.shared_cmd_options import cmd_opts
 from modules.options import options_section, OptionInfo, OptionHTML, categories
@@ -462,8 +462,14 @@ options_templates.update(options_section(('ui', "User interface", "ui"), {
     "media_tab_extra_scripts_video": OptionInfo([], "Extra extensions enabled in Video tab", ui_components.DropdownMulti, lambda: {"choices": _media_opt_in_choices("video")}).info("Opt-in txt2img extensions shown in the Video tab. Extensions targeting image models may not work on video models.").needs_reload_ui(),
     "media_tab_extra_scripts_audio": OptionInfo([], "Extra extensions enabled in Audio tab", ui_components.DropdownMulti, lambda: {"choices": _media_opt_in_choices("audio")}).info("Opt-in txt2img extensions shown in the Audio tab. Extensions targeting image models may not work on audio models.").needs_reload_ui(),
     "ui_reorder_list": OptionInfo([], "UI item order for txt2img/img2img tabs", ui_components.DropdownMulti, lambda: {"choices": list(shared_items.ui_reorder_categories())}).info("selected items appear first").needs_reload_ui(),
-    "gradio_theme": OptionInfo("Default", "Gradio theme", ui_components.DropdownEditable, lambda: {"choices": ["Default", "Gradio 6 Default"] + shared_gradio_themes.gradio_hf_hub_themes}).info("you can also manually enter any of themes from the <a href='https://huggingface.co/spaces/gradio/theme-gallery'>gallery</a>.").needs_reload_ui(),
+    "gradio_theme": OptionInfo("Modern", "Gradio theme", ui_components.DropdownEditable, lambda: {"choices": ["Modern", "Default", "Gradio 6 Default"] + shared_gradio_themes.gradio_hf_hub_themes}).info("you can also manually enter any of themes from the <a href='https://huggingface.co/spaces/gradio/theme-gallery'>gallery</a>.").needs_reload_ui(),
     "gradio_themes_cache": OptionInfo(True, "Cache gradio themes locally").info("disable to update the selected Gradio theme"),
+    "appearance_color_scheme": OptionInfo("System", "Colour scheme", gr.Radio, {"choices": appearance.SCHEMES}).info("System follows the light or dark setting of your desktop; --theme on the command line wins"),
+    "appearance_accent": OptionInfo("System", "Accent colour", gr.Dropdown, {"choices": appearance.ACCENTS}).info(f"buttons, sliders, checkboxes, tabs and progress; System is the desktop's accent where the browser exposes it (Firefox), else {appearance.SYSTEM_ACCENT_FALLBACK}"),
+    "appearance_base": OptionInfo("System", "Base colours", gr.Dropdown, {"choices": appearance.BASES}).info("the greys of the page, panels and fields; System mixes the browser's own background and text colours"),
+    "appearance_corners": OptionInfo("Square", "Corners", gr.Radio, {"choices": list(appearance.CORNERS)}),
+    "appearance_text_size": OptionInfo("Normal", "Text size", gr.Radio, {"choices": list(appearance.TEXT_SIZES)}),
+    "appearance_icons": OptionInfo("Icons", "Tool buttons", gr.Radio, {"choices": appearance.ICONS}).info("Icons draws the emoji buttons as line icons in the text colour"),
     "show_progress_in_title": OptionInfo(True, "Show generation progress in window title."),
     "send_seed": OptionInfo(True, "Send seed when sending prompt or image to other interface"),
     "send_size": OptionInfo(True, "Send size when sending prompt or image to another interface"),

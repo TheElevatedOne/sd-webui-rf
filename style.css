@@ -2408,3 +2408,222 @@ ul.options li.item[aria-selected="true"] .inner-item {
     color: var(--color-accent, #f97316);
     font-weight: 700;
 }
+
+/* ---- line icons for emoji tool buttons (javascript/appearance.js, Settings > User interface > Tool buttons) ---- */
+body.reforge-icons button[data-reforge-icon] {
+    font-size: 0 !important;
+    line-height: 0 !important;
+}
+body.reforge-icons button[data-reforge-icon]::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+/* ---- Modern theme (modules/appearance.py): quiet chrome with soft depth, the accent only where something acts ---- */
+body.reforge-modern {
+    scrollbar-width: thin;
+    scrollbar-color: var(--neutral-400) transparent;
+}
+body.reforge-modern.dark, body.reforge-modern .dark {
+    scrollbar-color: var(--neutral-700) transparent;
+}
+body.reforge-modern .gradio-container {
+    font-feature-settings: "cv11", "ss01", "tnum";
+}
+
+/* tool buttons: one size, the text colour, the accent on hover */
+body.reforge-modern .gradio-button.tool {
+    max-width: 38px;
+    min-width: 38px !important;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    background: var(--button-secondary-background-fill);
+    border: 1px solid var(--button-secondary-border-color);
+    box-shadow: var(--button-shadow);
+    color: var(--body-text-color-subdued);
+}
+body.reforge-modern .gradio-button.tool:hover {
+    background: var(--button-secondary-background-fill-hover);
+    box-shadow: var(--button-shadow-hover);
+    color: var(--color-accent);
+    border-color: var(--button-secondary-border-color-hover);
+}
+body.reforge-modern .gradio-button.tool:active {
+    box-shadow: var(--button-shadow-active);
+}
+body.reforge-modern #txt2img_tools .gradio-button.tool,
+body.reforge-modern #img2img_tools .gradio-button.tool {
+    height: 36px;
+}
+body.reforge-modern .image-buttons .gradio-button,
+body.reforge-modern [id$="_gallery_container"] .image-buttons button {
+    color: var(--body-text-color-subdued);
+}
+body.reforge-modern .image-buttons .gradio-button:hover {
+    color: var(--color-accent);
+}
+
+/* Generate */
+body.reforge-modern #txt2img_generate, body.reforge-modern #img2img_generate,
+body.reforge-modern #video_generate, body.reforge-modern #audio_generate {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+body.reforge-modern #txt2img_interrupt, body.reforge-modern #img2img_interrupt,
+body.reforge-modern #txt2img_skip, body.reforge-modern #img2img_skip {
+    font-weight: 600;
+}
+
+/* tabs: muted labels, the open one in the text colour over an accent line */
+body.reforge-modern button[role="tab"] {
+    color: var(--body-text-color-subdued);
+    font-size: var(--text-md);
+    font-weight: 500;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    background: transparent !important;
+    transition: color 0.12s ease, border-color 0.12s ease;
+}
+body.reforge-modern button[role="tab"]:hover {
+    color: var(--body-text-color);
+}
+body.reforge-modern button[role="tab"].selected,
+body.reforge-modern button[role="tab"][aria-selected="true"] {
+    color: var(--body-text-color);
+    border-bottom-color: var(--color-accent) !important;
+    background: linear-gradient(to top, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 70%) !important;
+}
+body.reforge-modern button[role="tab"].selected::after,
+body.reforge-modern button[role="tab"][aria-selected="true"]::after {
+    display: none;
+}
+body.reforge-modern .tab-wrapper {
+    border-bottom: 1px solid var(--border-color-primary);
+}
+
+/* prompt fields */
+body.reforge-modern #txt2img_prompt textarea, body.reforge-modern #img2img_prompt textarea,
+body.reforge-modern #txt2img_neg_prompt textarea, body.reforge-modern #img2img_neg_prompt textarea {
+    font-size: var(--text-md);
+    line-height: 1.5;
+}
+body.reforge-modern .token-counter span,
+body.reforge-modern [id$="_token_counter"] span,
+body.reforge-modern [id$="_negative_token_counter"] span {
+    background: var(--background-fill-primary);
+    border: 1px solid var(--border-color-primary);
+    border-radius: var(--radius-sm);
+    color: var(--body-text-color-subdued);
+    font-variant-numeric: tabular-nums;
+}
+
+/* number fields next to sliders: no browser spinner (the stepper and the wheel change them) */
+body.reforge-modern input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+    font-variant-numeric: tabular-nums;
+}
+body.reforge-modern .gradio-slider input[type="number"] {
+    text-align: right;
+}
+body.reforge-modern input[type="number"]::-webkit-inner-spin-button,
+body.reforge-modern input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+body.reforge-modern .gradio-slider .tab-like-container {
+    border-color: var(--input-border-color);
+    background: var(--input-background-fill);
+}
+body.reforge-modern .reforge-slider-stepper button {
+    width: 16px;
+    min-width: 16px;
+    height: 11px;
+    min-height: 11px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--body-text-color-subdued);
+    font-size: 0;
+    position: relative;
+}
+body.reforge-modern .reforge-slider-stepper button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E") center / 11px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+body.reforge-modern .reforge-slider-stepper button.reforge-step-down::before {
+    transform: rotate(180deg);
+}
+body.reforge-modern .reforge-slider-stepper button:hover {
+    background: transparent;
+    color: var(--color-accent);
+}
+
+/* sliders: Gradio draws the empty part of the track in --neutral-200, which is near white in dark mode */
+body.reforge-modern { --reforge-track: var(--neutral-200); }
+body.reforge-modern.dark, body.reforge-modern .dark { --reforge-track: var(--neutral-700); }
+body.reforge-modern input[type="range"]::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, var(--slider-color) var(--range_progress), var(--reforge-track) var(--range_progress)) !important;
+}
+body.reforge-modern input[type="range"]::-moz-range-track {
+    background: var(--reforge-track) !important;
+}
+body.reforge-modern input[type="range"]::-moz-range-progress {
+    background: var(--slider-color);
+}
+
+/* accordions and groups */
+body.reforge-modern .gradio-accordion > .label-wrap,
+body.reforge-modern .input-accordion > .label-wrap,
+body.reforge-modern .gradio-accordion > .label-wrap span,
+body.reforge-modern .input-accordion > .label-wrap span {
+    font-size: var(--text-md);
+    font-weight: 500;
+}
+body.reforge-modern .gradio-accordion,
+body.reforge-modern .input-accordion {
+    background: var(--block-background-fill);
+    box-shadow: var(--block-shadow);
+}
+body.reforge-modern .gradio-accordion > .label-wrap,
+body.reforge-modern .input-accordion > .label-wrap {
+    background: linear-gradient(to bottom, var(--neutral-50), var(--block-background-fill));
+}
+body.reforge-modern.dark .gradio-accordion > .label-wrap,
+body.reforge-modern.dark .input-accordion > .label-wrap {
+    background: linear-gradient(to bottom, var(--neutral-800), var(--block-background-fill));
+}
+/* the Generate button lifts a little more */
+body.reforge-modern #txt2img_generate, body.reforge-modern #img2img_generate,
+body.reforge-modern #video_generate, body.reforge-modern #audio_generate {
+    box-shadow: inset 0 1px 0 color-mix(in srgb, white 25%, transparent), 0 2px 8px color-mix(in srgb, var(--primary-600) 35%, transparent);
+}
+
+/* dropdown choices: the accent instead of the fixed orange */
+body.reforge-modern ul.option-list li.item.selected,
+body.reforge-modern ul.option-list li.item[aria-selected="true"],
+body.reforge-modern ul.options li.item.selected,
+body.reforge-modern ul.options li.item[aria-selected="true"] {
+    background: color-mix(in srgb, var(--color-accent) 16%, transparent) !important;
+    color: var(--body-text-color);
+}
+
+/* the empty image area */
+body.reforge-modern [id$="_gallery"] .empty,
+body.reforge-modern [id$="_gallery"] [data-testid="empty"] {
+    background: var(--background-fill-secondary);
+}

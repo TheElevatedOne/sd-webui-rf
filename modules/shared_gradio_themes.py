@@ -111,7 +111,10 @@ def reload_gradio_theme(theme_name=None):
         font_mono=['IBM Plex Mono', 'ui-monospace', 'Consolas', 'monospace'],
     )
 
-    if theme_name == "Default":
+    if theme_name == "Modern":
+        from modules import appearance
+        shared.gradio_theme = appearance.build_modern_theme()
+    elif theme_name == "Default":
         shared.gradio_theme = _build_classic_default_theme(default_theme_args)
     elif theme_name == "Gradio 6 Default":
         shared.gradio_theme = gr.themes.Default(**default_theme_args)
