@@ -64,6 +64,46 @@ def guarded_attention(kernel_name, kernel_fn, fallback_fn):
     return attention_guarded
 
 
+def guard_xformers_shapes(comfy_attention, fallback):
+    # xformers picks the kernel built for the GPU and raises "No operator found" for a shape none of them takes. On ROCm
+    # (no mslk native kernels for consumer GPUs) only the Triton split-k kernel is left, which takes head sizes 16, 32,
+    # 64, 128, 256 and 512, so SD 1.5 (40, 80, 160) would fail while SDXL and the DiTs run. Shapes without a kernel use
+    # the fallback, the others keep xformers.
+    kernel = comfy_attention.attention_xformers
+    if getattr(kernel, "shape_guarded", False):
+        return
+    # wrap_attn turns the q, k, v containers into tensors and applies the overrides: guard the plain functions under it
+    inner_kernel = getattr(kernel, "__wrapped__", kernel)
+    inner_fallback = getattr(fallback, "__wrapped__", fallback)
+    unsupported = set()
+
+    @functools.wraps(inner_kernel)
+    def attention_xformers(q, k, v, heads, mask=None, attn_precision=None, skip_reshape=False, skip_output_reshape=False, **kwargs):
+        key = (q.shape[-1] if skip_reshape else q.shape[-1] // heads, q.dtype, mask is not None)
+        if key not in unsupported:
+            if torch.compiler.is_compiling():
+                return inner_kernel(q, k, v, heads, mask=mask, attn_precision=attn_precision, skip_reshape=skip_reshape, skip_output_reshape=skip_output_reshape, **kwargs)
+            try:
+                return inner_kernel(q, k, v, heads, mask=mask, attn_precision=attn_precision, skip_reshape=skip_reshape, skip_output_reshape=skip_output_reshape, **kwargs)
+            except NotImplementedError as e:
+                if "No operator found" not in str(e):
+                    raise
+                unsupported.add(key)
+                logging.info("xformers has no kernel for head size %d (%s%s) on this GPU, those layers use %s attention",
+                             key[0], str(key[1]).replace("torch.", ""), ", masked" if key[2] else "", fallback.__name__.replace("attention_", ""))
+        return inner_fallback(q, k, v, heads, mask=mask, attn_precision=attn_precision, skip_reshape=skip_reshape, skip_output_reshape=skip_output_reshape, **kwargs)
+
+    attention_xformers = comfy_attention.wrap_attn(attention_xformers)
+    attention_xformers.container_function = kernel.container_function
+    attention_xformers.shape_guarded = True
+    comfy_attention.attention_xformers = attention_xformers
+    for name in ("optimized_attention", "optimized_attention_masked"):
+        if getattr(comfy_attention, name) is kernel:
+            setattr(comfy_attention, name, attention_xformers)
+    if comfy_attention.REGISTERED_ATTENTION_FUNCTIONS.get("xformers") is kernel:
+        comfy_attention.REGISTERED_ATTENTION_FUNCTIONS["xformers"] = attention_xformers
+
+
 def option():
     from modules import shared
     return getattr(shared.opts, "attention_kernel", "Automatic")

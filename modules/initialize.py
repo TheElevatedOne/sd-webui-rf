@@ -26,6 +26,8 @@ def imports():
 
     import torch  # noqa: F401
     startup_timer.record("import torch")
+    # Triton (used by xformers on ROCm) deprecates tl.make_block_ptr, which xformers' kernels still call
+    warnings.filterwarnings(action="ignore", message="tl.make_block_ptr is deprecated", category=UserWarning)
     # lightning_fabric's namespace import; setuptools < 81 is pinned for it, the warning says nothing to the user
     warnings.filterwarnings(action="ignore", message="pkg_resources is deprecated", category=UserWarning)
     import pytorch_lightning  # noqa: F401
