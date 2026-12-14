@@ -54,6 +54,7 @@ Thumbs.db
 # WebUI runtime state, configs, certificates & outputs
 /config.json
 /ui-config.json
+/presets.json
 /config_states
 /params.txt
 /styles.csv
