@@ -500,6 +500,34 @@
     height: 100%;
 }
 
+/* The modern theme clips accordions (overflow: hidden); the filter dropdown floats outside its button */
+#filterBox,
+#filterBoxL {
+    overflow: visible !important;
+}
+
+#filterBox > div:nth-child(3),
+#filterBoxL > div:nth-child(3) {
+    background: var(--background-fill-primary) !important;
+    border: 1px solid var(--block-border-color);
+    border-radius: var(--block-radius) !important;
+    box-shadow: 0 8px 24px color-mix(in srgb, black 35%, transparent) !important;
+}
+
+/* Two checkboxes per row so their labels are not cut off */
+#toggles > .form,
+#togglesL > .form {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 0.4em 1em !important;
+}
+
+#toggles > .form > div,
+#togglesL > .form > div {
+    flex: 1 1 40% !important;
+    min-width: 40% !important;
+}
+
 /* End of Custom Accordion */
 
 .card-button {
