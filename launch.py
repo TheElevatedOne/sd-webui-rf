@@ -1,5 +1,6 @@
-from modules import rocm_libdrm
+from modules import console, rocm_libdrm
 
+console.install()
 rocm_libdrm.preload()
 
 from modules import launch_utils

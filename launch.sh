@@ -11,6 +11,10 @@
 # variables you always want go in webui-user.sh (COMMANDLINE_ARGS).
 set -euo pipefail
 
+# Same tags as the webui console; colours only on a terminal, never with NO_COLOR
+if [[ -t 1 && -z "${NO_COLOR:-}" ]] || [[ -n "${FORCE_COLOR:-}" ]]; then c_setup=$'\033[34m' c_off=$'\033[0m'; else c_setup='' c_off=''; fi
+say() { printf '%s[SETUP]%s   %s\n' "$c_setup" "$c_off" "$*"; }
+
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 MARKER=.venv/.reforge-setup
 
@@ -53,13 +57,13 @@ done
 installed_backend="$(marker_value backend || true)"
 
 if [[ ! -x .venv/bin/python || ! -f "$MARKER" ]]; then
-  echo "No installation yet: running ./setup.sh"
+  say "No installation yet: running ./setup.sh"
   ./setup.sh "${setup_args[@]}"
 elif [[ -n "$wanted_backend" && "$wanted_backend" != "$installed_backend" ]] ||
   [[ " ${setup_args[*]} " == *" --dev "* && "$(marker_value dev)" != 1 ]]; then
   ./setup.sh "${setup_args[@]}"
 elif [[ "$(marker_value lock)" != "$(lock_hash)" ]]; then
-  echo "Dependencies changed since the last setup: updating"
+  say "Dependencies changed since the last setup: updating"
   extra=(--yes)
   [[ "$(marker_value dev)" == 1 ]] && extra+=(--dev)
   [[ -n "$installed_backend" && "$installed_backend" != macos ]] && extra+=("--$installed_backend")
@@ -87,7 +91,7 @@ if [[ "$backend" == rocm && -z "${HSA_OVERRIDE_GFX_VERSION:-}" ]]; then
     export HSA_OVERRIDE_GFX_VERSION=9.0.0
   fi
   [[ -n "${HSA_OVERRIDE_GFX_VERSION:-}" ]] &&
-    echo "AMD GPU not listed by ROCm: HSA_OVERRIDE_GFX_VERSION=$HSA_OVERRIDE_GFX_VERSION (set it yourself to override)"
+    say "AMD GPU not listed by ROCm: HSA_OVERRIDE_GFX_VERSION=$HSA_OVERRIDE_GFX_VERSION (set it yourself to override)"
 fi
 if [[ "$backend" == xpu ]]; then
   export NEOReadDebugKeys="${NEOReadDebugKeys:-1}"

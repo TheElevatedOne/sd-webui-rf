@@ -2,6 +2,8 @@ import sys
 import textwrap
 import traceback
 
+from modules import console
+
 
 exception_records = []
 
@@ -42,34 +44,34 @@ def report(message: str, *, exc_info: bool = False) -> None:
 
     record_exception()
 
-    for line in message.splitlines():
-        print("***", line, file=sys.stderr)
-    if exc_info:
-        print(textwrap.indent(traceback.format_exc(), "    "), file=sys.stderr)
-        print("---", file=sys.stderr)
+    with console.tagged("ERROR"):
+        for line in message.splitlines():
+            print("***", line, file=sys.stderr)
+        if exc_info:
+            print(textwrap.indent(traceback.format_exc(), "    "), file=sys.stderr)
+            print("---", file=sys.stderr)
 
 
 def print_error_explanation(message):
     record_exception()
 
     lines = message.strip().split("\n")
-    max_len = max([len(x) for x in lines])
 
-    print('=' * max_len, file=sys.stderr)
-    for line in lines:
-        print(line, file=sys.stderr)
-    print('=' * max_len, file=sys.stderr)
+    with console.tagged("ERROR"):
+        for line in lines:
+            print(line, file=sys.stderr)
 
 
 def display(e: Exception, task, *, full_traceback=False):
     record_exception()
 
-    print(f"{task or 'error'}: {type(e).__name__}", file=sys.stderr)
     te = traceback.TracebackException.from_exception(e)
     if full_traceback:
         # include frames leading up to the try-catch block
         te.stack = traceback.StackSummary(traceback.extract_stack()[:-2] + te.stack)
-    print(*te.format(), sep="", file=sys.stderr)
+    with console.tagged("ERROR"):
+        print(f"{task or 'error'}: {type(e).__name__}", file=sys.stderr)
+        print(*te.format(), sep="", file=sys.stderr)
 
     message = str(e)
     if "copying a param with shape torch.Size([640, 1024]) from checkpoint, the shape in current model is torch.Size([640, 768])" in message:
