@@ -2832,18 +2832,57 @@ body.reforge-modern .input-accordion > .label-wrap span {
     font-size: var(--text-md);
     font-weight: 500;
 }
-body.reforge-modern .gradio-accordion,
-body.reforge-modern .input-accordion {
-    background: var(--block-background-fill);
+/* accordion = one box: the header bar fills it edge to edge, no inner frame */
+body.reforge-modern.reforge-modern .gradio-container div.block.gradio-accordion.gradio-accordion.gradio-accordion {
+    padding: 0 !important;
+    border: 1px solid var(--block-border-color) !important;
+    border-radius: var(--block-radius) !important;
+    background: var(--block-background-fill) !important;
     box-shadow: var(--block-shadow);
+    overflow: hidden !important;
+    margin: 0 0 0.35em !important;
 }
-body.reforge-modern .gradio-accordion > .label-wrap,
-body.reforge-modern .input-accordion > .label-wrap {
-    background: linear-gradient(to bottom, var(--neutral-50), var(--block-background-fill));
+body.reforge-modern .gradio-accordion > .label-wrap {
+    margin: 0 !important;
+    padding: 0.5em 0.75em !important;
+    width: 100%;
+    min-height: 2.4em;
+    display: flex !important;
+    align-items: center;
+    border-radius: 0 !important;
+    background: linear-gradient(to bottom, var(--neutral-50), var(--neutral-100));
+    box-shadow: inset 0 1px 0 color-mix(in srgb, white 60%, transparent);
+    transition: background var(--button-transition, 0.1s);
 }
-body.reforge-modern.dark .gradio-accordion > .label-wrap,
-body.reforge-modern.dark .input-accordion > .label-wrap {
-    background: linear-gradient(to bottom, var(--neutral-800), var(--block-background-fill));
+body.reforge-modern.dark .gradio-accordion > .label-wrap {
+    background: linear-gradient(to bottom, var(--neutral-800), var(--neutral-900));
+    box-shadow: inset 0 1px 0 color-mix(in srgb, white 7%, transparent);
+}
+body.reforge-modern .gradio-accordion > .label-wrap:hover {
+    background: linear-gradient(to bottom, var(--neutral-100), var(--neutral-200));
+}
+body.reforge-modern.dark .gradio-accordion > .label-wrap:hover {
+    background: linear-gradient(to bottom, var(--neutral-700), var(--neutral-800));
+}
+body.reforge-modern .gradio-accordion > .label-wrap.open {
+    border-bottom: 1px solid var(--block-border-color);
+}
+body.reforge-modern .gradio-accordion > .label-wrap.open > span:first-child {
+    color: var(--primary-500);
+}
+body.reforge-modern .gradio-accordion > [data-testid="accordion-content"] {
+    padding: 0.6em 0.75em 0.75em;
+}
+/* the arrow: a chevron instead of the small text triangle */
+body.reforge-modern .gradio-accordion > .label-wrap > .icon {
+    font-size: 0 !important;
+    width: 14px;
+    height: 14px;
+    flex: none;
+    background: currentColor;
+    opacity: 0.7;
+    -webkit-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>') center / contain no-repeat;
+    mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>') center / contain no-repeat;
 }
 /* the Generate button lifts a little more */
 body.reforge-modern #txt2img_generate, body.reforge-modern #img2img_generate,
