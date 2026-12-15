@@ -11,4 +11,8 @@ integrated_extensions = {
     'sd-dynamic-prompts-reforge': 'sd-dynamic-prompts',
     'ultimate-upscale-for-automatic1111': 'ultimate-upscale',
     'ultimate-upscale-for-automatic1111-reforge': 'ultimate-upscale',
+    'adetailer': 'adetailer',
+    'ADetailer-reForge': 'adetailer',
+    'ADetailer-Neo': 'adetailer',
+    'sd-webui-adetailer': 'adetailer',
 }

@@ -75,6 +75,8 @@ dependencies = [
     "ZipUnicode==1.1.1",
     "beautifulsoup4==4.15.0",
     "pysocks==1.7.1",
+    # built-in adetailer (ADetailer-reForge; mediapipe is listed below)
+    "ultralytics==8.3.253",
     # built-in forge_legacy_preprocessors (its install.py installed them on the first start)
     "fvcore==0.1.5.post20221221",
     "mediapipe==1.4.0",

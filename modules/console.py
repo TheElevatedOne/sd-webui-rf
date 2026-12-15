@@ -57,6 +57,9 @@ CONTENT_RULES = [
     ("BACKEND", re.compile(r"\b(vram|device|cuda|rocm|hip|xformers|attention|offload|memory|gpu|cpu)\b", re.IGNORECASE)),
 ]
 
+# Lines that are left out: Gradio prints one for every custom-component file the browser loads
+DROP = re.compile(r"^id=\w+, environment=(client|server), type=\w+, file_name=")
+
 # Who printed it: path prefix (relative to the repo) -> tag
 SOURCE_RULES = [
     ("extensions-builtin/", "EXT"),
@@ -167,7 +170,8 @@ class TaggedStream:
                     break
                 line, text = self._pending + text[:newline], text[newline + 1:]
                 self._pending = ""
-                out.append(self._format(line) + "\n")
+                if self._raw_line or not DROP.match(line):
+                    out.append(self._format(line) + "\n")
                 self._raw_line = False
                 if text:
                     self._source = caller_source()
