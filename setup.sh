@@ -98,6 +98,9 @@ uv sync --inexact "${quiet[@]}" "${groups[@]}"
 
 say "Checking PyTorch"
 .venv/bin/python - <<'EOF' || die "PyTorch does not import; see the error above."
+from modules import rocm_libdrm
+
+rocm_libdrm.preload()
 import torch
 
 if torch.cuda.is_available():

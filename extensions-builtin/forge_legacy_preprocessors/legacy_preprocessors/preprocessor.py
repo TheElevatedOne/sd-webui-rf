@@ -776,7 +776,10 @@ class InsightFaceModel:
 
     def load_model(self):
         if self.model is None:
-            from insightface.app import FaceAnalysis
+            try:
+                from insightface.app import FaceAnalysis
+            except ImportError as e:
+                raise ImportError("InsightFace is not installed; only the IP-Adapter FaceID preprocessors need it. Install it with `uv pip install --python .venv/bin/python insightface` (builds with a C++ compiler).") from e
             from modules_forge.shared import models_path
             self.model = FaceAnalysis(
                 name=self.face_analysis_model_name,

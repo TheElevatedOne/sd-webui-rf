@@ -1,3 +1,7 @@
+from modules import rocm_libdrm
+
+rocm_libdrm.preload()
+
 from modules import launch_utils
 
 args = launch_utils.args

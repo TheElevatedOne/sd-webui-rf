@@ -158,7 +158,7 @@ def insightface_loader(provider, model_name='buffalo_l'):
     try:
         from insightface.app import FaceAnalysis
     except ImportError as e:
-        raise Exception(e)
+        raise ImportError("InsightFace is not installed; only the IP-Adapter FaceID preprocessors need it. Install it with `uv pip install --python .venv/bin/python insightface` (builds with a C++ compiler).") from e
 
     path = os.path.join(modules_forge.path_utils.models_dir, "insightface")
     model = FaceAnalysis(name=model_name, root=path, providers=[provider + 'ExecutionProvider',])

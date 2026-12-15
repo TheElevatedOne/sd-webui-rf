@@ -6,6 +6,10 @@ import signal
 import sys
 import time
 
+from modules import rocm_libdrm
+
+rocm_libdrm.preload()
+
 from modules import timer
 from modules import initialize_util
 from modules import initialize
