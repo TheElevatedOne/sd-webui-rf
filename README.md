@@ -18,6 +18,8 @@
 >   with each reload.
 > - **`--window`** – the web UI in its own window (Linux, GTK 3 + WebKit2GTK 4.1).
 > - **`SD_WEBUI_OUTPUT_DIR`** – where generated images go, without editing settings.
+> - **Tagged console** – every line starts with what it is about (`[SETUP]`, `[MODEL]`, `[BACKEND]`, `[EXT]`,
+>   `[WARN]`, `[ERROR]`, …), coloured with the terminal's palette.
 > - **Built in:** Dynamic Prompts, CivitAI Browser+ and Ultimate SD Upscale (with a txt2img accordion). A copy of
 >   one of them in `extensions/` is skipped.
 
@@ -116,6 +118,8 @@ which the launcher reads on every start.
 | `SD_WEBUI_FULL_PREPARE=1`   | run the full install check on every start                                 |
 | `SD_WEBUI_INPLACE_RELOAD=1` | Reload UI reloads scripts in place instead of re-executing the process    |
 | `SD_WEBUI_NO_UV=1`          | extension installs use pip instead of uv                                  |
+| `NO_COLOR=1`                | console tags without colours (`FORCE_COLOR=1`: colours even when piped)   |
+| `SD_WEBUI_PLAIN_CONSOLE=1`  | no console tags; output exactly as the programs print it                  |
 | `HSA_OVERRIDE_GFX_VERSION`  | AMD GPU target for ROCm; `launch.sh` sets it for cards ROCm does not list |
 
 `--window` opens the UI in its own window with a Reload button (<kbd>F5</kbd>); closing it stops the server. It runs

@@ -1,6 +1,8 @@
 import logging
 import os
 
+from modules import console
+
 try:
     from tqdm import tqdm
 
@@ -29,17 +31,13 @@ def setup_logging(loglevel):
     if loglevel is None:
         loglevel = os.environ.get("SD_WEBUI_LOG_LEVEL")
 
-    if not loglevel:
-        return
-
     if logging.root.handlers:
         # Already configured, do not interfere
         return
 
-    formatter = logging.Formatter(
-        '%(asctime)s %(levelname)s [%(name)s] %(message)s',
-        '%Y-%m-%d %H:%M:%S',
-    )
+    # Without a level only warnings and errors are shown, as Python's own fallback handler would,
+    # but tagged like the rest of the console ([WARN] name: message)
+    formatter = console.TagFormatter('%(message)s')
 
     if os.environ.get("SD_WEBUI_RICH_LOG"):
         from rich.logging import RichHandler
@@ -53,6 +51,6 @@ def setup_logging(loglevel):
 
     handler.setFormatter(formatter)
 
-    log_level = getattr(logging, loglevel.upper(), None) or logging.INFO
+    log_level = getattr(logging, (loglevel or "WARNING").upper(), None) or logging.INFO
     logging.root.setLevel(log_level)
     logging.root.addHandler(handler)

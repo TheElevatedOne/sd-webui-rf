@@ -37,9 +37,11 @@ for arg in "$@"; do
   esac
 done
 
-say() { printf '\033[1m==>\033[0m %s\n' "$*"; }
+# Same tags as the webui console ([SETUP], [ERROR]); colours only on a terminal, never with NO_COLOR
+if [[ -t 1 && -z "${NO_COLOR:-}" ]] || [[ -n "${FORCE_COLOR:-}" ]]; then c_setup=$'\033[34m' c_error=$'\033[1;31m' c_off=$'\033[0m'; else c_setup='' c_error='' c_off=''; fi
+say() { printf '%s[SETUP]%s   %s\n' "$c_setup" "$c_off" "$*"; }
 die() {
-  printf '\033[31merror:\033[0m %s\n' "$*" >&2
+  printf '%s[ERROR]%s   %s\n' "$c_error" "$c_off" "$*" >&2
   exit 1
 }
 
