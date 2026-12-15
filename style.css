@@ -2884,6 +2884,15 @@ body.reforge-modern .gradio-accordion > .label-wrap > .icon {
     -webkit-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>') center / contain no-repeat;
     mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>') center / contain no-repeat;
 }
+/* the slider thumb is taller than its 8px track: keep it inside the block so it never
+   runs into the next field or an accordion header below */
+body.reforge-modern .gradio-slider .slider_input_container {
+    padding: 7px 0;
+    box-sizing: content-box;
+}
+body.reforge-modern.reforge-modern .gradio-container [data-testid="accordion-content"] div.block.gradio-accordion.gradio-accordion.gradio-accordion {
+    margin-top: 0.5em !important;
+}
 /* the Generate button lifts a little more */
 body.reforge-modern #txt2img_generate, body.reforge-modern #img2img_generate,
 body.reforge-modern #video_generate, body.reforge-modern #audio_generate {
