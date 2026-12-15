@@ -409,7 +409,7 @@ def run_checks():
     live_tab_targets = [(t, f) for t, cmap in user_presets.tabs.items() for f in cmap.keys()]
 
     # Hidden tabs combinations:
-    # (a) real ui.create_ui() in fresh subprocess with hidden Settings, Checkpoint Merger, Presets and empty quicksettings_list
+    # (a) real ui.create_ui() in fresh subprocess with hidden Settings, Merger, Presets and empty quicksettings_list
     hidden_probe = """
 import importlib, os, sys, tempfile
 from unittest import mock
@@ -422,7 +422,7 @@ with tempfile.TemporaryDirectory() as data:
     importlib.import_module("modules.processing")
     from modules import ui
     modelloader.load_upscalers(); extensions.list_extensions(); scripts.load_scripts()
-    with mock.patch.dict(shared.opts.data, {"quicksettings_list": [], "hidden_tabs": ["Settings", "Checkpoint Merger", "Presets"]}):
+    with mock.patch.dict(shared.opts.data, {"quicksettings_list": [], "hidden_tabs": ["Settings", "Merger", "Presets"]}):
         demo = ui.create_ui()
     cfg = demo.get_config_file()
     comp_ids = {c["id"] for c in cfg["components"]}
@@ -437,7 +437,7 @@ with tempfile.TemporaryDirectory() as data:
         capture_output=True,
         text=True,
     )
-    checks["ui.create_ui() with hidden Settings, Checkpoint Merger, Presets compiles with zero missing dependency IDs"] = (
+    checks["ui.create_ui() with hidden Settings, Merger, Presets compiles with zero missing dependency IDs"] = (
         hidden_proc.returncode == 0 and hidden_proc.stdout.strip().splitlines()[-1:] == ["HIDDEN_OK"]
     )
 
