@@ -114,11 +114,8 @@ def try_install_insight_face():
             print(
                 "Legacy Preprocessor init warning: Unable to install insightface automatically. "
             )
-    else:
-        print(
-            "Legacy Preprocessor init warning: Unable to install insightface automatically. "
-            "Please try run `pip install insightface` manually."
-        )
+    # otherwise stay quiet: insightface has no prebuilt wheel for this platform and only FaceID uses it;
+    # the FaceID preprocessors say how to install it when they are used
 
 
 def try_remove_legacy_submodule():
