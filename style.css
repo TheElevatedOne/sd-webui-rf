@@ -1027,120 +1027,201 @@ table.popup-table .link{
     max-width: 90%;
 }
 
-/* fullpage image viewer */
+/* fullpage image viewer (javascript/imageviewer.js) */
 
-#lightboxModal{
+#lightboxModal {
     display: none;
     position: fixed;
     z-index: 1001;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(20, 20, 20, 0.95);
+    inset: 0;
+    flex-direction: column;
+    background-color: color-mix(in srgb, var(--neutral-950, #0b0b0c) 96%, black);
+    color: var(--neutral-100, #eee);
     user-select: none;
     -webkit-user-select: none;
-    flex-direction: column;
+    outline: none;
 }
+#lightboxModal.viewer-tiled {
+    background-repeat: repeat;
+    background-size: auto;
+    background-position: center;
+}
+#lightboxModal.viewer-tiled #modalStage { visibility: hidden; }
 
 .modalControls {
     display: flex;
-    position: absolute;
-    right: 0px;
-    left: 0px;
-    gap: 1em;
-    padding: 1em;
-    background-color:rgba(0,0,0,0);
-    z-index: 1;
-    transition: 0.2s ease background-color;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 8px 10px;
+    flex: none;
+    z-index: 2;
+    background: color-mix(in srgb, var(--neutral-900, #18181b) 92%, black);
+    border-bottom: 1px solid var(--neutral-800, #27272a);
 }
-.modalControls:hover {
-    background-color:rgba(0,0,0, var(--sd-webui-modal-lightbox-toolbar-opacity));
+.viewerCounter {
+    margin-right: auto;
+    padding-left: 4px;
+    font-size: var(--text-md, 14px);
+    color: var(--neutral-300, #ccc);
+    font-variant-numeric: tabular-nums;
 }
-.modalClose {
-    margin-left: auto;
+.viewerLiveBadge {
+    display: none;
+    margin-right: auto;
+    padding: 3px 10px;
+    font-size: var(--text-sm, 13px);
+    font-weight: 600;
+    color: var(--reforge-on-accent, white);
+    background: var(--primary-600, #2563eb);
+    border-radius: var(--radius-sm, 0);
 }
-.modalControls span{
-    color: white;
-    text-shadow: 0px 0px 0.25em black;
-    font-size: 35px;
-    font-weight: bold;
+#lightboxModal.viewer-live .viewerLiveBadge { display: inline-block; }
+#lightboxModal.viewer-live .viewerCounter { display: none; }
+
+.viewerButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    font-size: var(--text-md, 14px);
+    color: var(--neutral-100, #eee);
+    background: linear-gradient(to bottom, var(--neutral-700, #3f3f46), var(--neutral-800, #27272a));
+    border: 1px solid var(--neutral-600, #52525b);
+    border-radius: var(--radius-md, 0);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, white 8%, transparent), 0 1px 2px black;
     cursor: pointer;
-    width: 1em;
+}
+.viewerButton:hover { background: linear-gradient(to bottom, var(--neutral-600, #52525b), var(--neutral-700, #3f3f46)); }
+#lightboxModal.viewer-tiled #modal_tile { border-color: var(--primary-500, #3b82f6); color: var(--primary-300, #93c5fd); }
+
+.viewerIcon, .viewerMagnifier {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask: var(--viewer-icon) center / contain no-repeat;
+    mask: var(--viewer-icon) center / contain no-repeat;
+}
+.viewerIcon-save { --viewer-icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>'); }
+.viewerIcon-tile { --viewer-icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>'); }
+.viewerIcon-close { --viewer-icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>'); }
+.viewerMagnifier, .livePreview::after, .gradio-gallery .media-button::after {
+    --viewer-icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>');
 }
 
-.modalControls span:hover, .modalControls span:focus{
-    color: #999;
-    text-decoration: none;
-}
-
-#lightboxModal > img {
-    display: block;
-    margin: auto;
-    width: auto;
-}
-
-#lightboxModal > img.modalImageFullscreen{
-    object-fit: contain;
-    height: 100%;
-    width: 100%;
+#modalStage {
+    position: relative;
+    flex: 1 1 auto;
     min-height: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 56px;
 }
+#lightboxModal.viewer-zoomed #modalStage {
+    overflow: auto;
+    display: block;
+    padding: 0;
+}
+.modalFrame {
+    position: relative;
+    display: flex;
+    max-width: 100%;
+    max-height: 100%;
+}
+#lightboxModal.viewer-zoomed .modalFrame { max-width: none; max-height: none; width: max-content; margin: auto; }
+#modalImage {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 74px);
+    object-fit: contain;
+    box-shadow: 0 6px 30px black;
+}
+/* the live preview is a small, low-resolution render of the latent: show it as large as the result will be */
+#lightboxModal.viewer-live .modalFrame { width: 100%; height: 100%; }
+#lightboxModal.viewer-live #modalImage { width: 100%; height: 100%; max-height: calc(100vh - 74px); box-shadow: none; }
+#lightboxModal.viewer-can-zoom #modalImage { cursor: zoom-in; }
+#lightboxModal.viewer-zoomed #modalImage { max-width: none; max-height: none; cursor: zoom-out; }
+#lightboxModal.viewer-zoomed #modalStage:active #modalImage { cursor: grabbing; }
+
+/* the magnifier on an image that can be shown larger */
+.viewerMagnifier {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    pointer-events: none;
+    background: none;
+    -webkit-mask: none;
+    mask: none;
+    border-radius: var(--radius-md, 0);
+    background-color: color-mix(in srgb, var(--neutral-900, #18181b) 90%, black);
+    border: 1px solid var(--neutral-600, #52525b);
+}
+.viewerMagnifier::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    background-color: var(--neutral-100, #eee);
+    -webkit-mask: var(--viewer-icon) center / contain no-repeat;
+    mask: var(--viewer-icon) center / contain no-repeat;
+}
+#lightboxModal.viewer-can-zoom:not(.viewer-zoomed) .viewerMagnifier { display: block; }
 
 .modalPrev,
 .modalNext {
-  cursor: pointer;
-  position: absolute;
-  top: 50%;
-  width: auto;
-  padding: 16px;
-  margin-top: -50px;
-  color: white;
-  font-weight: bold;
-  font-size: 20px;
-  transition: 0.6s ease;
-  border-radius: 0 3px 3px 0;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.modalNext {
-  right: 0;
-  border-radius: 3px 0 0 3px;
-}
-
-.modalPrev:hover,
-.modalNext:hover {
-  background-color: rgba(0, 0, 0, 0.8);
-}
-
-#imageARPreview {
     position: absolute;
-    top: 0px;
-    left: 0px;
-    border: 2px solid red;
-    background: rgba(255, 0, 0, 0.3);
-    z-index: 900;
+    top: 50%;
+    width: 44px;
+    height: 72px;
+    margin-top: -36px;
+    z-index: 2;
+    cursor: pointer;
+    background-color: var(--neutral-100, #eee);
+    opacity: 0.55;
+    -webkit-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>') center / 32px no-repeat;
+    mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>') center / 32px no-repeat;
+}
+.modalPrev { left: 6px; }
+.modalNext { right: 6px; transform: scaleX(-1); }
+.modalPrev:hover, .modalNext:hover { opacity: 1; }
+#lightboxModal.viewer-single .modalPrev,
+#lightboxModal.viewer-single .modalNext,
+#lightboxModal.viewer-zoomed .modalPrev,
+#lightboxModal.viewer-zoomed .modalNext { display: none; }
+
+/* in the result gallery: the live preview and the big preview show that a click opens them larger */
+.livePreview, .livePreview img, .gradio-gallery .media-button img { cursor: zoom-in; }
+.livePreview::before, .gradio-gallery .media-button::before,
+.livePreview::after, .gradio-gallery .media-button::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 32px;
+    height: 32px;
+    z-index: 5;
     pointer-events: none;
-    display: none;
+    opacity: 0;
+    transition: opacity 0.12s;
 }
-
-@media (pointer: fine) {
-    .modalPrev:hover,
-    .modalNext:hover,
-    .modalControls:hover ~ .modalPrev,
-    .modalControls:hover ~ .modalNext,
-    .modalControls:hover .cursor {
-        opacity: 1;
-    }
-
-    .modalPrev,
-    .modalNext,
-    .modalControls .cursor {
-        opacity: var(--sd-webui-modal-lightbox-icon-opacity);
-    }
+.livePreview::before, .gradio-gallery .media-button::before {
+    border-radius: var(--radius-md, 0);
+    border: 1px solid var(--neutral-600, #52525b);
+    background-color: color-mix(in srgb, var(--neutral-900, #18181b) 90%, black);
 }
+.livePreview::after, .gradio-gallery .media-button::after {
+    background-color: var(--neutral-100, #eee);
+    -webkit-mask: var(--viewer-icon) center / 18px no-repeat;
+    mask: var(--viewer-icon) center / 18px no-repeat;
+}
+.livePreview:hover::before, .gradio-gallery .media-button:hover::before,
+.livePreview:hover::after, .gradio-gallery .media-button:hover::after { opacity: 1; }
 
 /* context menu (ie for the generate button) */
 
@@ -2709,6 +2790,38 @@ body.reforge-modern [id$="_gallery_container"] .image-buttons button {
 body.reforge-modern .image-buttons .gradio-button:hover {
     color: var(--color-accent);
 }
+
+/* result buttons under the gallery: an icon and what it does, not an icon alone */
+.image-buttons, .image-buttons > .form {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+}
+.image-buttons .gradio-button.tool[id] {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+    padding: 0 10px 0 8px !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+}
+.image-buttons .gradio-button.tool[id]::after {
+    font-size: var(--text-sm, 13px);
+    line-height: 1;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.gradio-gallery .media-button { position: relative; }
+.image-buttons .gradio-button.tool[id$="_open_folder"]::after { content: "Folder"; }
+.image-buttons .gradio-button.tool[id^="save_"]:not([id^="save_zip_"])::after { content: "Save"; }
+.image-buttons .gradio-button.tool[id^="save_zip_"]::after { content: "Zip"; }
+.image-buttons .gradio-button.tool[id$="_send_to_txt2img"]::after { content: "To txt2img"; }
+.image-buttons .gradio-button.tool[id$="_send_to_img2img"]::after { content: "To img2img"; }
+.image-buttons .gradio-button.tool[id$="_send_to_inpaint"]::after { content: "To inpaint"; }
+.image-buttons .gradio-button.tool[id$="_send_to_extras"]::after { content: "To extras"; }
+.image-buttons .gradio-button.tool[id$="_send_to_3d"]::after { content: "To 3D"; }
+.image-buttons .gradio-button.tool[id$="_upscale"]::after { content: "Upscale"; }
 
 /* Generate */
 body.reforge-modern #txt2img_generate, body.reforge-modern #img2img_generate,

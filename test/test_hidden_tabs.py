@@ -25,7 +25,7 @@ def build_and_check_demo(quicksettings_list, hide_merger=False, precreate_text_s
          mock.patch.object(scripts, "scripts_postproc", dummy_scripts), \
          mock.patch.dict(shared.opts.data, {
         "quicksettings_list": quicksettings_list,
-        "hidden_tabs": ["Settings", "Checkpoint Merger"] if hide_merger else ["Settings"],
+        "hidden_tabs": ["Settings", "Merger"] if hide_merger else ["Settings"],
     }):
         dummy_component = gr.Label(visible=False)
         settings.create_ui(loadsave, dummy_component)
@@ -93,7 +93,7 @@ def run_checks():
     )
 
     _, missing_both, has_json_both = build_and_check_demo([], hide_merger=True)
-    checks["hidden Settings and Checkpoint Merger compiles cleanly"] = (
+    checks["hidden Settings and Merger compiles cleanly"] = (
         missing_both == [] and has_json_both
     )
 
@@ -107,7 +107,7 @@ def run_checks():
     scripts.load_scripts()
     with mock.patch.dict(shared.opts.data, {
         "quicksettings_list": ["sd_model_checkpoint"],
-        "hidden_tabs": ["Settings", "Checkpoint Merger"],
+        "hidden_tabs": ["Settings", "Merger"],
     }):
         real_demo = ui.create_ui()
     real_cfg = real_demo.get_config_file()
@@ -123,7 +123,7 @@ def run_checks():
     real_has_rev = any(
         c.get("props", {}).get("elem_id") == "model_revision_token" for c in real_cfg["components"]
     )
-    checks["real ui.create_ui() with hidden Settings and Checkpoint Merger compiles with missing == [] and #settings_json"] = (
+    checks["real ui.create_ui() with hidden Settings and Merger compiles with missing == [] and #settings_json"] = (
         real_missing == [] and real_has_json and real_has_rev
     )
 

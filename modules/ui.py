@@ -1156,7 +1156,7 @@ def create_ui():
         (img2img_interface, "img2img", "img2img"),
         (extras_interface, "Extras", "extras"),
         (pnginfo_interface, "PNG Info", "pnginfo"),
-        (modelmerger_ui.blocks, "Checkpoint Merger", "modelmerger"),
+        (modelmerger_ui.blocks, "Merger", "modelmerger"),
     ]
 
     interfaces += script_callbacks.ui_tabs_callback()
@@ -1179,6 +1179,7 @@ def create_ui():
 
     # saved settings name tabs by their label, keep the ones saved before a rename
     renamed = {ifid: label for _interface, label, ifid in interfaces if ifid in parameters_copypaste.tab_labels}
+    renamed["Checkpoint Merger"] = "Merger"  # the tab also merges LoRAs into checkpoints now
     for key in ("ui_tab_order", "hidden_tabs"):
         saved = opts.data.get(key) or []
         if any(name in renamed for name in saved):
@@ -1348,7 +1349,7 @@ def create_ui():
             show_progress_on=settings.text_settings if getattr(settings.text_settings, '_id', None) in demo.blocks else None,
         )
 
-        if "Checkpoint Merger" not in shared.opts.hidden_tabs:
+        if not {"Merger", "Checkpoint Merger"} & set(shared.opts.hidden_tabs):
             ckpt_comp = settings.component_dict.get('sd_model_checkpoint')
             if getattr(ckpt_comp, '_id', None) not in demo.blocks:
                 ckpt_comp = dummy_component

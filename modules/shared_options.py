@@ -438,7 +438,7 @@ options_templates.update(options_section(('ui_gallery', "Gallery", "ui"), {
         {"choices": ["First individual image", "First gallery item (grid if enabled)", "Stay in grid view"]},
     ).info("First individual image skips the batch grid preview; First gallery item matches classic Gradio 3 behavior; Stay in grid view keeps Gradio 6 multi-column grid"),
     "js_modal_lightbox": OptionInfo(True, "Full page image viewer: enable"),
-    "js_modal_lightbox_initially_zoomed": OptionInfo(True, "Full page image viewer: show images zoomed in by default"),
+    "js_modal_lightbox_full_size": OptionInfo(False, "Full page image viewer: open images larger than the window at full size (otherwise fitted; click the image to switch)"),
     "js_modal_lightbox_gamepad": OptionInfo(False, "Full page image viewer: navigate with gamepad"),
     "js_modal_lightbox_gamepad_repeat": OptionInfo(250, "Full page image viewer: gamepad repeat period").info("in milliseconds"),
     "sd_webui_modal_lightbox_icon_opacity": OptionInfo(1, "Full page image viewer: control icon unfocused opacity", gr.Slider, {"minimum": 0.0, "maximum": 1, "step": 0.01}, onchange=shared.reload_gradio_theme).info('for mouse only').needs_reload_ui(),
