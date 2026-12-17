@@ -11,6 +11,9 @@ def pytest_configure(config):
     # We don't want to fail on Py.test command line arguments being
     # parsed by webui:
     os.environ.setdefault("IGNORE_CMD_ARGS_ERRORS", "1")
+    # The self-checking tests run themselves in a subprocess and read its last stdout line ("OK"); the tagged
+    # console (modules/console.py) would print it as "[INFO]    OK".
+    os.environ.setdefault("SD_WEBUI_PLAIN_CONSOLE", "1")
 
 
 def file_to_base64(filename):
