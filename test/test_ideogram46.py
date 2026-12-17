@@ -75,8 +75,11 @@ def run_checks():
                     "cap_embedder.1.weight": {"dtype": "BF16", "shape": [4608, 53248], "data_offsets": [48, 56]},
                     "layers.0.attention.qkv.weight": {"dtype": "BF16", "shape": [13824, 4608], "data_offsets": [56, 64]},
                     "layers.47.attention.qkv.weight": {"dtype": "BF16", "shape": [13824, 4608], "data_offsets": [64, 72]},
+                    # Ideogram 4 detection (comfy model_detection) keys on these two.
+                    "embed_image_indicator.weight": {"dtype": "BF16", "shape": [2, 4608], "data_offsets": [72, 80]},
+                    "final_layer.linear.weight": {"dtype": "BF16", "shape": [128, 4608], "data_offsets": [80, 88]},
                 },
-                72,
+                88,
             ).get("cls") == "Ideogram46"
         )
 
