@@ -204,14 +204,15 @@ def build_modern_theme():
 
 
 def settings_from(opts):
+    # getattr: code that builds the page with a cut-down options object (tests, API-only tools) gets the defaults
     return {
-        "color_scheme": opts.appearance_color_scheme,
-        "accent": opts.appearance_accent,
-        "base": opts.appearance_base,
-        "corners": opts.appearance_corners,
-        "text_size": opts.appearance_text_size,
-        "icons": opts.appearance_icons,
-        "modern": opts.gradio_theme == "Modern",
+        "color_scheme": getattr(opts, "appearance_color_scheme", "System"),
+        "accent": getattr(opts, "appearance_accent", "System"),
+        "base": getattr(opts, "appearance_base", "System"),
+        "corners": getattr(opts, "appearance_corners", "Square"),
+        "text_size": getattr(opts, "appearance_text_size", "Normal"),
+        "icons": getattr(opts, "appearance_icons", "Icons"),
+        "modern": getattr(opts, "gradio_theme", "Modern") == "Modern",
     }
 
 

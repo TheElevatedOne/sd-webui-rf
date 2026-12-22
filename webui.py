@@ -124,7 +124,7 @@ def webui_worker():
         gradio_auth_creds = list(initialize_util.get_gradio_auth_creds()) or None
 
         auto_launch_browser = False
-        if os.getenv('SD_WEBUI_RESTARTING') != '1' and not cmd_opts.window:
+        if os.getenv('SD_WEBUI_RESTARTING') != '1' and not getattr(cmd_opts, 'window', False):
             if shared.opts.auto_launch_browser == "Remote" or cmd_opts.autolaunch:
                 auto_launch_browser = True
             elif shared.opts.auto_launch_browser == "Local":
@@ -206,7 +206,7 @@ def webui_worker():
         timer.startup_record = startup_timer.dump()
         print(f"Startup time: {startup_timer.summary()}.")
 
-        if cmd_opts.window and not window_opened:
+        if getattr(cmd_opts, 'window', False) and not window_opened:
             # stays open across UI reloads; closing it stops the server like Ctrl+C
             from modules import webview_window
             stop = lambda: os.kill(os.getpid(), signal.SIGINT)

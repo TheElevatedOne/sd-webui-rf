@@ -402,12 +402,12 @@ wheels = [
 
 [[package]]
 name = "comfy-kitchen"
-version = "0.2.43"
+version = "0.2.44"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d6/04/7c4827bad63531b7194cdb4372146850fd27e9dfdc3d389198c619869c23/comfy_kitchen-0.2.43-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:35f1a7ae2517f477e1f81a4a56b86a598a9b743e39cd9cafe22710db0f74931d", size = 90060187, upload-time = "2026-12-09T02:27:52.99Z" },
-    { url = "https://files.pythonhosted.org/packages/bf/e0/c5b9237038776c889c783ddc714eb817f5823762b78ffc337326d6d5aebe/comfy_kitchen-0.2.43-cp312-abi3-win_amd64.whl", hash = "sha256:28e728f0e2b6c4ebae678c698b1abdbb54b1e41e9a80e28bade18862be82f3c9", size = 85103187, upload-time = "2026-12-09T02:27:59.183Z" },
-    { url = "https://files.pythonhosted.org/packages/fa/9b/eee4f475f865411820552de4905aa2baacd906de1f34410bd59825aabe54/comfy_kitchen-0.2.43-py3-none-any.whl", hash = "sha256:946482a0496c4d13cdfaf2614b74ef6fab7d900f77d030e645f7277a965adc7d", size = 380194, upload-time = "2026-12-09T02:28:09.705Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/57/aac799a68e0943af503aa544905a340081192e6d8620e6e1f2662559d181/comfy_kitchen-0.2.44-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:13ea0b225527ff71e8c277c8552f6f14f0036363ed8f5854e3d19c03359e5115", size = 95282549, upload-time = "2026-12-14T06:13:44.974Z" },
+    { url = "https://files.pythonhosted.org/packages/d6/52/4f720068c3262b87c476fcfd83f16244b2af3eef5494ebb046c7d94c2eba/comfy_kitchen-0.2.44-cp312-abi3-win_amd64.whl", hash = "sha256:1179bb0f5710ff9c98841a3c7066245ca68726cd3cd45738a60e0f454478c75c", size = 89937996, upload-time = "2026-12-14T06:13:51.858Z" },
+    { url = "https://files.pythonhosted.org/packages/72/10/33a338ffa9b6403f3cadff7840b87f444dfdac8fadd381513be7d750eef4/comfy_kitchen-0.2.44-py3-none-any.whl", hash = "sha256:5adc42efbd287d8009cc90467a63d6a0ab359554b7c8f5f8274e95b066de9820", size = 384730, upload-time = "2026-12-14T06:13:56.975Z" },
 ]
 
 [[package]]
@@ -3099,7 +3099,7 @@ requires-dist = [
     { name = "clip", url = "https://github.com/openai/CLIP/archive/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6.zip" },
     { name = "colorama", specifier = "==0.4.6" },
     { name = "comfy-aimdo", specifier = "==0.6.2" },
-    { name = "comfy-kitchen", specifier = "==0.2.43" },
+    { name = "comfy-kitchen", specifier = "==0.2.44" },
     { name = "depth-anything", url = "https://github.com/huchenlei/Depth-Anything/releases/download/v1.0.0/depth_anything-2024.1.22.0-py2.py3-none-any.whl" },
     { name = "depth-anything-v2", url = "https://github.com/MackinationsAi/UDAV2-ControlNet/releases/download/v1.0.0/depth_anything_v2-2024.7.1.0-py2.py3-none-any.whl" },
     { name = "diffusers", specifier = "==0.43.0" },

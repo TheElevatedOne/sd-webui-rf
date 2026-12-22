@@ -752,6 +752,7 @@ def _check_webui_run_history_launch():
         if accept_run_history:
             def fake_launch(
                 *,
+                quiet=False,  # passed by this fork
                 share=False,
                 server_name=None,
                 server_port=None,
@@ -775,6 +776,7 @@ def _check_webui_run_history_launch():
         else:
             def fake_launch(
                 *,
+                quiet=False,  # passed by this fork
                 share=False,
                 server_name=None,
                 server_port=None,
